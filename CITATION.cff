@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "If you use this preprint, please cite the manuscript."
+title: "The resource cost of exact entanglement catalysis at second order"
+authors:
+  - family-names: Motavalli
+    given-names: Ali Reza
+    orcid: "https://orcid.org/0009-0002-7640-125X"
+date-released: 2026-12-25
+license: CC-BY-4.0
+keywords:
+  - quantum information
+  - entanglement catalysis
+  - Schmidt rank
+  - majorization
+  - second-order asymptotics
+  - finite-block concentration
+  - Lean
+preferred-citation:
+  type: unpublished
+  title: "The resource cost of exact entanglement catalysis at second order"
+  authors:
+    - family-names: Motavalli
+      given-names: Ali Reza
+      orcid: "https://orcid.org/0009-0002-7640-125X"
+  year: 2026
+  notes: "Unrefereed preprint, 25 December 2026. AI assistance disclosed in manuscript."

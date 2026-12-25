@@ -1,0 +1,710 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=27mm]{geometry}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\supp}{\operatorname{supp}}
+\title{The resource cost of exact entanglement catalysis\texorpdfstring{\\}{ }at second order}
+\author{Ali Reza Motavalli\thanks{Independent researcher.}}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+Exact-return pure entanglement catalysts turn the second-order loss in pure-state concentration into a gain. We determine the associated resource scaling: at every fixed coefficient strictly between the unassisted and catalytic optima, entropy and logarithmic Schmidt rank are both of order $\sqrt n$. At the optimal catalytic coefficient, entropy remains of order $\sqrt n$ while logarithmic rank requires a divergent overhead, which can diverge arbitrarily slowly. Writing $V$ for the source varentropy and $B$ for the optimal coefficient, the minimum asymptotic logarithmic-rank coefficient at $b<B$ is asymptotic to $\pi V/\sqrt{B^2-b^2}$. An exact finite-source saddle gap yields the sharp finite-block rank law even at exponentially fine separation from the impossibility boundary; bounded absolute deficits give a sharp $n^{3/4}$ rank exponent. We identify the unique minimal-support exponentially tilted sine profile. Exact Gaussian convolution variational formulas determine both resource curves, including their sharp onset constants and a sharp sequential small-error entropy law. At bounded absolute deficit, a separate all-order majorization argument determines the optimal integer yield's third-order location as $nH+B\sqrt n-D_{\rm crit}$ up to rounding, where $D_{\rm crit}$ is explicit in the source's third central information moment and the error tolerance. All constructions use finite catalysts returned exactly, without correlations or probabilistic success.
+\end{abstract}
+
+\section{Model and results}
+The catalytic second-order concentration theorem of Streltsov~\cite{streltsov} shows that exact pure catalysts can improve the $\sqrt n$ correction to the entanglement concentration rate while leaving its first-order rate unchanged. Its concluding open question asks for bounds on the rank and entanglement of the catalyst. The distinction between the two turns out to be essential.
+
+Let $p=(p_i)_{i=1}^D$ be a nonuniform probability vector with strictly positive entries. A pure source with zero Schmidt coefficients can be restricted to its Schmidt support. Throughout, $\log_2$ denotes the binary logarithm. Define
+\[
+ H=\E I_p,\quad V=\operatorname{Var}(I_p)>0,\qquad
+ I_p=-\log_2 p_i\text{ with probability }p_i .
+\]
+For fixed $0<\varepsilon<1$, put $\eta=\varepsilon^2$ and
+\[
+ b_0=\sqrt V\,\Phi^{-1}(\eta),\qquad
+ B=\sqrt{2V\ln\frac{1}{1-\eta}},
+\]
+where $\Phi$ is the standard normal distribution function and $\ln$ the natural logarithm. These are the unassisted and optimal catalytic second-order coefficients in~\cite{streltsov,datta,vidal,khprl,khit}. In particular $B>b_0$ for all $\eta\in(0,1)$: the strict Gaussian Chernoff bound gives $\Pp(G>B)<\exp(-B^2/(2V))=1-\eta$ for $G\sim N(0,V)$.
+
+We work in the same pure-state model as~\cite{streltsov}. A protocol has finite probability vectors $r_n,s_n$ satisfying
+\begin{equation}
+ p^{\otimes n}\otimes r_n\prec s_n\otimes r_n,
+ \qquad F(s_n,u_{M_n})\ge 1-\eta,
+ \qquad M_n=2^{m_n},\quad m_n\in\mathbb Z_{\ge0},
+ \label{eq:model}
+\end{equation}
+where $u_M$ is uniform on $M$ entries, $F$ is squared fidelity, and $\prec$ denotes majorization, with zero padding if necessary. Pure trace distance is $\sqrt{1-F}$. Schmidt bases may be aligned, giving squared fidelity $(\sum_i\sqrt{s_i u_i})^2$; alignment maximizes overlap for given Schmidt coefficients. By Nielsen's theorem~\cite{nielsen}, \eqref{eq:model} is a deterministic LOCC conversion that returns exactly the same pure catalyst in product with the output. We do not consider mixed or correlated catalysts, or imperfect return; see~\cite{catalysisreview,rubboli} for the broader framework and bounds in those settings. Denote its Schmidt rank and entropy by
+\[
+ R_n=|\supp r_n|,\qquad E_n=H(r_n).
+\]
+For $b<B$ let $C(b)$ be the infimum of achievable
+$\limsup_{n\to\infty} (\log_2 R_n)/\sqrt n$ over protocol sequences
+with $(m_n-nH)/\sqrt n\to b$. Thus the $n$-limit is taken at fixed $b$ before studying $b\uparrow B$. Define $E_*(b)$ analogously using $E_n/\sqrt n$ instead of logarithmic rank, for $b\le B$. In these definitions the achieving target sequence is free to approach $b$ from below; this differs from the prescribed integer targets in the finite-block theorem. The two resource minima are taken independently; no simultaneous optimizer of their leading constants is asserted.
+
+\begin{theorem}[Rank and entropy]
+\label{thm:main}
+In model \eqref{eq:model}, suppose $b_0<b<B$. Every protocol sequence at coefficient $b$ has $E_n=\Omega(\sqrt n)$, hence $\log_2 R_n=\Omega(\sqrt n)$. There exists a sequence at $b$ with $\log_2 R_n=O(\sqrt n)$, hence $E_n=O(\sqrt n)$. At coefficient $B$, every sequence satisfies $E_n=\Omega(\sqrt n)$ and
+\[
+ \frac{\log_2 R_n}{\sqrt n}\longrightarrow\infty.
+\]
+Conversely, for every positive function $h(n)\to\infty$ there exists a sequence at coefficient $B$ with $E_n=O(\sqrt n)$ and $\log_2 R_n\le h(n)\sqrt n$ eventually.
+\end{theorem}
+
+The rank itself is therefore $2^{\Theta(\sqrt n)}$ for fixed interior advantage; the statement at $B$ is not a claim about attaining the optimal integer yield at every finite $n$.
+
+\begin{theorem}[Sharp approach to the catalytic coefficient]
+\label{thm:constant}
+As $b\uparrow B$,
+\[
+ \boxed{\displaystyle C(b)\sim\frac{\pi V}{\sqrt{B^2-b^2}}.}
+\]
+The same asymptotic lower bound holds for the infimum of achievable liminf rank coefficients. The upper bound can keep $\limsup E_n/\sqrt n$ bounded independently of $b$ near $B$.
+\end{theorem}
+
+Write $\kappa_3=\E(I_p-H)^3$ and
+\[
+ D_{\rm crit}=-\log_2(1-\eta)-\frac{\kappa_3}{6}\left(\frac{B}{V}\right)^2 .
+\]
+For integer targets $m_n$ put $D_n=nH+B\sqrt n-m_n$.
+
+\begin{theorem}[Exact finite-block saddle and sharp rank]
+\label{thm:coupled}
+Suppose $b_n=(m_n-nH)/\sqrt n\to B$. Put $\lambda_*=B/V$, $a_n=\sqrt n\ln2$, $c=1-\eta$, $X_n=(I_{p^{\otimes n}}-nH)/\sqrt n$, and define the exact scalar gap
+\[
+ \Gamma_n=\min_{s\in[\lambda_*/2,3\lambda_*/2]}
+ \left[\ln\E e^{sX_n}-s b_n-(1-s/a_n)\ln c\right].
+\]
+Every feasible protocol has $\Gamma_n\ge0$ eventually. If $\Gamma_n>0$ and $\Gamma_ne^{\kappa_0\sqrt n}\to\infty$, where $\kappa_0=\lambda_*H/8$, then for sufficiently large $n$ the minimum exact finite catalyst rank $R_n^*$ exists and
+\[
+ \boxed{\displaystyle \log_2R_n^*\sim\pi\sqrt n\sqrt{\frac{V}{2\Gamma_n}}.}
+\]
+In particular, if $D_n=o(\sqrt n)$, $\Delta_n=D_n-D_{\rm crit}>0$ eventually and $\Delta_n\sqrt n\to\infty$, then
+\[
+ \log_2 R_n^*\sim\frac{\pi V n^{3/4}}{\sqrt{2B\Delta_n}}.
+\]
+Both lower bounds hold for arbitrary pure outputs satisfying fidelity; the upper constructs an exact deterministic conversion for every sufficiently large $n$.
+\end{theorem}
+For $b_n\to B$ from below with $(B-b_n)\sqrt n\to\infty$, the latter law is equivalently $\log_2 R_n^*\sim\pi V\sqrt n/\sqrt{B^2-b_n^2}$. For bounded absolute deficits separated above $D_{\rm crit}$ it is of order $n^{3/4}$ with the displayed coefficient. The exact saddle formula also covers much smaller positive gaps, subject to its exponential separation, without a polynomial-gap restriction.
+
+\begin{theorem}[Third-order yield location]
+\label{thm:thirdorder}
+Every exact finite-catalyst protocol satisfying \eqref{eq:model} obeys $D_n\ge D_{\rm crit}-O(n^{-1/2})$. Conversely, if $D_n=O(1)$ and $\liminf D_n>D_{\rm crit}$, a finite exact-return catalyst exists for every sufficiently large $n$. In particular, with $m_n^{\max}$ the optimal integer yield and each fixed $\zeta>0$, eventually
+\[
+ \lfloor nH+B\sqrt n-D_{\rm crit}-\zeta\rfloor
+ \le m_n^{\max}\le
+ \lfloor nH+B\sqrt n-D_{\rm crit}+C/\sqrt n\rfloor
+\]
+for a constant $C$ depending on the source and error.
+\end{theorem}
+\begin{theorem}[Exact variational resource curves]
+\label{thm:variational}
+Let $G\sim N(0,V)$ and put $K_b(t)=\Pp(G>t)-(1-\eta){\bf 1}_{t<b}$. Write $\mathcal P(I)$ for the probability laws on an interval $I$ and $\mathcal P_1(I)$ for those with finite first absolute moment. All convolution inequalities below are almost everywhere. For $b<B$,
+\[
+ C(b)=\min\{L\ge0:\ \exists\mu\in\mathcal P([0,L]),\ K_b*\mu\ge0\}.
+\]
+For $b\le B$,
+\[
+ E_*(b)=\min\left\{\int_0^\infty y\,d\mu(y):\ 
+ \mu\in\mathcal P_1([0,\infty)),\quad K_b*\mu\ge0\right\}.
+\]
+Both minima exist on their stated domains and equal the infima obtained by using liminf rather than limsup of the respective resource coefficients. Both curves are nondecreasing and left-continuous, zero for $b\le b_0$ and strictly positive for $b>b_0$ in their domains. At $B$ the compact-law feasible set in the first formula is empty, whereas the second formula is finite.
+\end{theorem}
+
+The factor $\pi$ has a geometric origin: after exponential tilting and rescaling, the limiting positivity constraint is $\nu+\nu''\ge0$ in the sense of distributions, whose minimal supporting interval has length $\pi$. Section~\ref{sec:rigidity} makes the resulting sine profile precise.
+
+\paragraph{Relation to previous work.}
+Jonathan and Plenio~\cite{jp} introduced exact entanglement catalysis. The catalytic majorization theorems of Klimesh and Turgut~\cite{klimesh,turgut} characterize existence using a continuum of inequalities; Turgut's proof also gives a positive-polynomial multiplier construction, the precursor of the construction below. Duan et al.~\cite{duan} construct catalysts from multicopy transformations. Daftuar and Klimesh~\cite{daftuar} show that no universal finite catalyst dimension suffices in general. Finite-dimensional lower bounds and restrictions on catalyst spectra were studied in~\cite{sanders,grabowecky,guo}. Elkouss et al.~\cite{elkouss} supply finite sufficient inequalities for existence, but explicitly do not bound catalyst dimension by their conditions. Streltsov~\cite{streltsov} determines $B$ using catalytic majorization, without quantifying catalyst resources. The positive-multiplier perspective on trumping also appears in Pereira and Plosker~\cite[Observation~3.2]{pereira}, through generalized Dirichlet polynomials and complete monotonicity. A classical discrete analogue of the half-wave constant is the minimum degree $\lceil\pi/\phi\rceil$ of a nonzero polynomial with nonnegative coefficients divisible by a real quadratic with conjugate roots of arguments $\pm\phi$; see Kepka and Korbel\'{a}\v{r}~\cite[Theorem~2.2]{kepka}, reporting earlier work. Related convolution and polynomial multipliers occur in Blanchi's study of approximate catalytic majorization~\cite{blanchi}, which addresses a different return-error problem for fixed distributions. Here the new bounds concern exact product return in a growing-block concentration problem, including the sharp near-critical rank coefficient and the separation between rank and entropy. Our use of the classical majorization, positive-polynomial and CLT machinery does not assert novelty of those tools.
+
+\section{Threshold characterization and lower bound}
+For a probability vector $x$, define
+\[
+ A_x(T)=\sum_i (x_i-2^{-T})_+
+ =\E[(1-2^{I_x-T})_+].
+\]
+The standard threshold characterization of majorization yields $x\prec y$ if and only if $A_x(T)\le A_y(T)$ for all $T\in\R$. Tensor products add independent information random variables. Let $Z_n=I_{r_n}\ge0$. Then
+\begin{equation}
+ \E Z_n=E_n\le\log_2 R_n.
+ \label{eq:entropy}
+\end{equation}
+
+We first derive a restriction on arbitrary outputs, not merely those in our construction.
+\begin{lemma}[Heavy output mass]
+\label{lem:heavy}
+For every fixed $\delta>0$ and every $s_n$ in \eqref{eq:model},
+\[
+ a_n:=\Pp(I_{s_n}\le m_n-\delta\sqrt n)\le\eta+o(1).
+\]
+The error is uniform over all output vectors $s_n$.
+\end{lemma}
+\begin{proof}
+There are at most $2^{m_n-\delta\sqrt n}$ entries in this heavy set. Its contribution to the Schmidt-aligned overlap with $u_{M_n}$ is at most $2^{-\delta\sqrt n/2}$ by Cauchy--Schwarz; the complementary contribution is at most $\sqrt{1-a_n}$. Since their sum is at least $\sqrt{1-\eta}$, the result follows. This does not require the output to have rank at most $M_n$.
+\end{proof}
+
+Set $T=m_n-\delta\sqrt n$. By $Z_n\ge0$, $A_{s_n\otimes r_n}(T)\le a_n$. For $\gamma,h>0$, independence gives
+\begin{align*}
+ A_{p^{\otimes n}\otimes r_n}(T)
+ &\ge (1-2^{-h\sqrt n})
+ \Pp(I_{p^{\otimes n}}\le m_n-(\delta+\gamma+h)\sqrt n)
+ \Pp(Z_n\le\gamma\sqrt n).
+\end{align*}
+If $b>b_0$, choose the three positive constants small enough that
+$\theta=\Phi((b-\delta-\gamma-h)/\sqrt V)>\eta$. The CLT, Lemma~\ref{lem:heavy} and majorization imply
+$\limsup \Pp(Z_n\le\gamma\sqrt n)\le\eta/\theta<1$.
+Thus $\E Z_n\ge\gamma\sqrt n\Pp(Z_n>\gamma\sqrt n)=\Omega(\sqrt n)$.
+This proves the entropy lower bound throughout the range $b_0<b\le B$.
+
+\section{A finite convolution construction}
+\label{sec:convolution}
+Let
+\[
+ K_c(t)=\Pp(G>t)-(1-\eta){\bf 1}_{t<c},\qquad G\sim N(0,V).
+\]
+The subscript $c$ here is an auxiliary concentration coefficient. We use the convolution convention $(K*\mu)(x)=\int K(x-y)\,d\mu(y)$.
+
+\begin{lemma}[Compact strict positivity]
+\label{lem:compact}
+For every $c<B$ there exists a finite-support probability $\mu$ on $[0,L]$ for some finite $L$ such that $K_c*\mu$ is strictly positive, with strictly positive infimum on each compact interval.
+\end{lemma}
+\begin{proof}
+The negative support of $K_c$ is bounded and the two far tails are positive, with left limit $\eta$. If $c<b_0$, a point mass suffices directly. At $c=b_0$ the kernel is nonnegative with positive compact lower bounds away from the single possible vanishing left limit at $b_0$; averaging two distinct translates gives positive compact lower bounds everywhere. Otherwise, for $\lambda>0$ direct integration gives
+\begin{equation}
+ \widehat K_c(\lambda)=
+ \int_{\R} e^{\lambda t}K_c(t)\,dt
+ =\frac{e^{V\lambda^2/2}-(1-\eta)e^{\lambda c}}{\lambda}>0.
+ \label{eq:laplace}
+\end{equation}
+The last inequality follows by completing the square for $c\ge0$ and immediately for $c<0$.
+
+Choose compact intervals of strict positivity on either side of the negative support, separated from it by positive gaps. For $|\lambda|$ exceeding some fixed $\Lambda$, their exponential contributions dominate the entire negative contribution: for example on the right one compares a lower bound using the smallest argument in the positive interval with the largest argument in the negative support. The domination remains valid for slightly smaller positive intervals. On $[-\Lambda,0]$ include a sufficiently long interval on the far left, where $K_c\ge\eta/2$ and $e^{\lambda t}\ge1$. This gives uniform strict positivity of the truncated integral, hence also on $[0,\lambda_0]$ for small $\lambda_0>0$. Further truncation-endpoint extensions only add positive tails. On $[\lambda_0,\Lambda]$, the full integral in \eqref{eq:laplace} has positive compact minimum and its tails converge uniformly (use $e^{\lambda_0 t}$ on the left and a Gaussian bound on the right). Consequently one finite truncating interval makes the truncated integral positive for all real $\lambda$.
+
+Now use a fine grid of mesh $h>0$, extending truncation endpoints outward if necessary. On the selected consecutive half-open bins $[ih,(i+1)h)$ let $K_*(t)=k_i$ be the infimum of $K_c$ on the closed bin, and set it zero outside the truncation interval. Then $K_*\le K_c$. Weighted lower sums converge uniformly for $|\lambda|\le\Lambda$, by boundedness and piecewise continuity with a single jump; for the extreme $\lambda$ the preceding smaller positive interval bounds still hold. Thus
+\[
+ \int e^{\lambda t}K_*(t)\,dt
+ =\frac{e^{\lambda h}-1}{\lambda}\sum_i k_i e^{\lambda ih}>0
+\]
+for every real $\lambda$, interpreting the factor as $h$ at zero. Shift the Laurent polynomial to a polynomial $P(z)$ with positive constant and leading coefficients and $P(z)>0$ for $z>0$. There is an integer $J$ such that $(1+z)^JP(z)$ has every coefficient positive. This univariate positive-polynomial lemma, used in catalytic majorization by Turgut~\cite{turgut}, follows directly by homogenization: if $P(z)=\sum_{i=0}^d p_i z^i$, the coefficient of $z^j$ divided by $\binom{N}{j}$, $N=J+d$, equals
+\[
+ \sum_{i=0}^d p_i\frac{(j)_i(N-j)_{d-i}}{(N)_d},
+\]
+with falling factorials. For fixed $d$ the expression differs uniformly in $j\in\{0,\ldots,N\}$ by $O(1/N)$ from
+$\sum_i p_i(j/N)^i(1-j/N)^{d-i}$, whose minimum is strictly positive by positivity of $P$ including the two endpoints of the homogenized interval.
+
+Take $\mu$ at the points $jh$, $0\le j\le J$, with masses $2^{-J}\binom{J}{j}$. Then $K_*\!*\mu$ has a positive constant on every half-open bin in its consecutive support, by coefficient multiplication. Outside these bins all translated arguments lie in a positive tail of $K_c$. Hence $K_c*\mu$ is positive everywhere with a positive lower bound on each compact interval, as required.
+\end{proof}
+
+\section{Exact lift to a finite catalyst}
+\label{sec:lift}
+\begin{lemma}[Multiplicity lift]
+\label{lem:lift}
+Suppose $b<c<B$ and a finite law $\mu$ supported on $z_j\in[0,L]$ with masses $\mu_j>0$ satisfies the positivity of Lemma~\ref{lem:compact}. For any integer sequence $(m_n-nH)/\sqrt n\to b$, there are exact-return catalysts and outputs satisfying \eqref{eq:model} for all sufficiently large $n$, with
+\[
+ \log_2 R_n\le L\sqrt n+O(\log n),\qquad
+ E_n=\left(\sum_j\mu_j z_j\right)\sqrt n+O(\log n).
+\]
+\end{lemma}
+\begin{proof}
+Take $s_n$ with one spike of mass $\eta$ and $M_n-1$ equal remaining entries $(1-\eta)/(M_n-1)$. Its squared fidelity is
+$[\sqrt{\eta/M_n}+\sqrt{(1-\eta)(M_n-1)/M_n}]^2>1-\eta$ eventually. This is the spike construction in~\cite{streltsov}. For the catalyst use integer multiplicities
+\[
+ R_{nj}=\left\lceil n\mu_j2^{z_j\sqrt n}\right\rceil,
+ \qquad r_{nj\ell}=\frac{\mu_j}{R_{nj}},\quad 1\le\ell\le R_{nj}.
+\]
+The group masses are exactly $\mu_j$; their information values are
+$z_j\sqrt n+\log_2 n+o(1)$ uniformly in the finite index set. This proves the claimed cost bounds.
+
+We verify majorization at all thresholds. For central $T=nH+x\sqrt n$, uniformly on any compact $x$-interval the CLT and continuity of the Gaussian cdf give
+\[
+ A_{p^{\otimes n}\otimes r_n}(T)
+ \le\Pp(I_{p^{\otimes n}}+Z_n\le T)
+ =\Pp(G+Z\le x)+o(1),\quad Z\sim\mu.
+\]
+All spike entries of the target product are active there and contribute $\eta-o(1)$. Every flat group with $c+z_j\le x$ has information below $T$ by at least $(c-b)\sqrt n/2$ eventually. Hence uniformly for central $x$,
+\[
+ A_{s_n\otimes r_n}(T)
+ \ge \eta+(1-\eta)\Pp(c+Z\le x)-o(1).
+\]
+The difference of the limiting bounds is precisely $K_c*\mu(x)$, with the strict compact margin. Notice that the auxiliary gap $c-b$ handles the jumps of the finite law without any continuity assumption on its cdf.
+
+For lower thresholds $T<nH-A\sqrt n$, fix $A>0$ large enough that $\Phi(-A/\sqrt V)<\eta/2$. Since $Z_n\ge0$, the source threshold function is below $\eta/2$ eventually. If $T<n(-\log_2 p_{\max})$, the source is zero. Above that threshold the target spike entries contribute $\eta-o(1)$ uniformly because their information is $O(\sqrt n)$ and $p_{\max}<1$. Thus the required inequality holds throughout the lower region.
+
+Finally let $T_0=nH+(b+L+1)\sqrt n$. All target entries are active for $T\ge T_0$ eventually, so
+\[
+ 1-A_{s_n\otimes r_n}(T)=M_n R_n 2^{-T}.
+\]
+At $T_0$ this is exponentially small in $\sqrt n$, whereas the source deficit is at least $\Pp(I_{p^{\otimes n}}>T_0)$, tending to a positive Gaussian tail. For any vector $x$, $2^T(1-A_x(T))=\sum_i\min(2^T x_i,1)$ is nondecreasing in $T$. The source deficit inequality at $T_0$ therefore persists for every $T\ge T_0$. The middle thresholds lie in a fixed compact $x$-interval, already controlled above. These three regions prove exact majorization; Nielsen's theorem gives exact deterministic catalyst return.
+\end{proof}
+For fixed $b_0<b<B$, choose $b<c<B$ in Lemmas~\ref{lem:compact} and~\ref{lem:lift}. Together with Section~2 this proves the interior assertion of Theorem~\ref{thm:main}.
+
+\section{A limiting necessary inequality and the endpoint}
+\label{sec:limit}
+A bounded subsequence of logarithmic rank coefficients provides a compact limiting law, with no assumption about how the protocol was built.
+\begin{lemma}[Necessary compact law]
+\label{lem:necessary}
+For a sequence satisfying \eqref{eq:model} at coefficient $b$, if along a subsequence $\log_2 R_n/\sqrt n\le L$, there exists a probability $\mu$ on $[0,L]$ satisfying $K_b*\mu\ge0$ almost everywhere.
+\end{lemma}
+\begin{proof}
+For any $d>0$,
+\[
+ \Pp(Z_n>(L+d)\sqrt n)\le R_n 2^{-(L+d)\sqrt n}\to0,
+\]
+by summing at most $R_n$ small entries. Thus along a further subsequence $Z_n/\sqrt n$ converges weakly to a law $\mu$ supported on $[0,L]$. Write $Z\sim\mu$ independent of $G$. The sum of normalized source information and catalyst information converges to $G+Z$, which has a continuous cdf. At $T=nH+x\sqrt n$, the source function tends to $\Pp(G+Z\le x)$ by sandwiching its soft threshold between the cdf at $x-h$ times $1-2^{-h\sqrt n}$ and the cdf at $x$, then letting $h\downarrow0$.
+
+For arbitrary output, Lemma~\ref{lem:heavy} gives heavy mass $a_n\le\eta+o(1)$ for threshold $m_n-\delta\sqrt n$. All remaining entries have information at least that threshold, so
+\[
+ A_{s_n\otimes r_n}(T)\le
+ a_n+(1-a_n)\Pp\bigl(Z_n/\sqrt n\le x-(m_n-nH)/\sqrt n+\delta\bigr).
+\]
+For each probability $p\in[0,1]$ the expression $a+(1-a)p$ increases with $a$, so Lemma~\ref{lem:heavy} justifies replacing $a_n$ by $\eta+o(1)$ in the upper bound. Pass to the limit at continuity thresholds and let $\delta\downarrow0$. The resulting almost-everywhere inequality
+$\Pp(G+Z>x)\ge(1-\eta)\Pp(b+Z>x)$ is $K_b*\mu\ge0$.
+\end{proof}
+
+At $b=B$, no such compact law exists. Indeed take $\lambda_*=B/V$ and integrate the survival inequality against $e^{\lambda_* x}$. The identity $\int_\R e^{\lambda x}\Pp(X>x)dx=\E e^{\lambda X}/\lambda$ follows by Tonelli for $\lambda>0$. Both sides have equal integrals, since $e^{V\lambda_*^2/2}=(1-\eta)e^{\lambda_*B}$ and $Z$ has finite exponential moment. But on sufficiently negative $x$ the left tends to one and the right is bounded by $1-\eta$, so the inequality is strict on an interval. This contradiction proves the necessity of $\log_2 R_n/\sqrt n\to\infty$ at $B$.
+
+\section{Sharp near-critical upper bound}
+\label{sec:sine}
+For $c<B$ sufficiently close to $B$ define
+\[
+ \lambda=c/V,\quad q=e^{(c^2-B^2)/(2V)},\quad d=1-q,
+ \qquad k_c(t)=e^{\lambda t}K_c(t).
+\]
+The signed kernel $k_c$ has negative support in a fixed compact interval $[b_0,B]$, and uniformly exponentially bounded absolute tails (on the left by $Ce^{-c_1|t|}$ with $c_1>0$ less than the limiting tilt, and on the right by a Gaussian bound). In particular all absolute moments up to order three are uniformly bounded. It converges in weighted $L^1$ with weight $1+|t|$ to the critical kernel $k_B$, by dominated convergence. Formula \eqref{eq:laplace} and its derivative at $B/V$ show that $\int k_B=\int t k_B=0$ (its numerator and derivative both vanish).
+The sign of $k_B$ is positive, negative, positive on the successive intervals divided by $b_0$ and $B$. Define
+\[
+ R(x)=\int_{-\infty}^x(x-t)k_B(t)\,dt.
+\]
+It is strictly positive for $x\le b_0$ by the left tail, and for $x\ge B$ by the equivalent expression $\int_x^\infty(t-x)k_B(t)dt$ using its vanishing moments. Between $b_0$ and $B$ it is concave because $R''=k_B\le0$ there. Consequently it is strictly positive on the entire line and has positive infima on compact intervals. The same moments give equality to the reflected ramp $\int (t-x)_+ k_B(t)dt$.
+
+Fix any $\alpha\in(0,1)$, and let $\omega>0$ solve
+\[
+ e^{-V\omega^2/2}=1-\alpha d,\qquad L=\pi/\omega .
+\]
+Let $f(y)=\sin(\omega y)$ for $y\in[0,L]$ and zero otherwise. We claim that $k_c*f>0$ everywhere once $c$ is sufficiently close to $B$ (for this fixed $\alpha$).
+
+For the left boundary, $x\in[b_0,A]$ with $A$ a fixed sufficiently large positive constant, $k_c*f(x)/\omega$ tends uniformly to $R(x)$. This follows since $f(y)/\omega\to y_+$ uniformly on bounded sets, $|f(y)|/\omega\le |y|$, and weighted $L^1$ tails are uniformly controlled. For the right boundary $x=L+s$, $s\in[-A,B]$, the same argument with $f(L+s-t)=f(t-s)$ gives the reflected ramp $R(s)$. Both yield strict positivity for $c$ sufficiently close to $B$.
+
+For the interior $x\in[A,L-A]$, compare with the uncut sine $g(y)=\sin(\omega y)$. The Laplace formula \eqref{eq:laplace} extends to complex arguments with positive real part by absolute convergence. Since $V\lambda=c$, it gives
+\begin{align*}
+ (k_c*g)(x)&=\mathrm{Im}\bigl(e^{i\omega x}\widehat K_c(\lambda-i\omega)\bigr)\\
+ &=\frac{e^{V\lambda^2/2}(1-\alpha)d}{\sqrt{\lambda^2+\omega^2}}
+ \sin\bigl(\omega(x-s_c)\bigr),\qquad
+ s_c=c-\omega^{-1}\arctan(\omega/\lambda).
+\end{align*}
+The shift $s_c$ is bounded. Choose fixed $A>\max(B,|b_0|,2\sup|s_c|)+1$, so all negative kernel arguments lie in translated interior $y\in[0,L]$ for these $x$, and $|s_c|<A/2$. Then the full sine convolution is at least a positive constant times $d\omega$. Removing the sine outside $[0,L]$ on $[-L,0]\cup[L,2L]$ can only increase the convolution: there $g\le0$ and $k_c(x-y)\ge0$. The remaining removed terms have $|x-y|\ge L$, so have total absolute contribution $O(e^{-c_1 L})$ for a fixed $c_1>0$. This is negligible relative to $d\omega=\Theta(\omega^3)$ as $c\uparrow B$. Finally if $x<b_0$ or $x>L+B$, all contributing kernel arguments lie in positive tails. The convolution is continuous by $L^1$ translation, so positivity gives a positive compact margin. This establishes the claim.
+
+The probability density proportional to $e^{-\lambda y}f(y)$ on $[0,L]$ therefore has strictly positive $K_c$ convolution, because
+\[
+ \int K_c(x-y)e^{-\lambda y} f(y)\,dy
+ =e^{-\lambda x}(k_c*f)(x).
+\]
+Its mean is uniformly bounded: the mass integral is bounded below by a positive constant times $\omega$ using $0\le y\le1$ and $\sin(\omega y)\ge\omega y/2$ there for small $\omega$, whereas the first moment integral is bounded above by $\omega\int_0^\infty y^2e^{-\lambda y}dy=O(\omega)$.
+
+To obtain a finite law, move the mass of each interval of a fine partition of $[0,L]$ to a point in that interval. Uniform convergence of the $K_c$ convolution follows from global Lipschitz continuity of the Gaussian survival function, and the step discrepancy is bounded by the original mass within one mesh width of a single threshold, hence by twice mesh width times the (bounded) density maximum. For each fixed $c$ choose the mesh sufficiently fine to preserve the positive compact margin on $[b_0-1,L+B]$. Outside, all translated arguments are in positive tails. The mean changes by at most the mesh width.
+
+For target $b$ near $B$ choose $c=b+(B-b)^2$, so $b<c<B$ and $(B-c)/(B-b)\to1$. Lemma~\ref{lem:lift} yields $C(b)\le L$ and a bounded entropy coefficient. Setting
+\[
+ d_b=1-e^{(b^2-B^2)/(2V)},\qquad \omega_b^0=\sqrt{2d_b/V},
+\]
+we obtain $\limsup_{b\uparrow B}\omega_b^0 C(b)\le\pi/\sqrt\alpha$. Let $\alpha\uparrow1$.
+
+This construction also gives the endpoint achievability of Theorem~\ref{thm:main}. Choose $b_j\uparrow B$ with bounded entropy coefficient as just proved. For each fixed $j$, rank coefficient is finite and majorization holds for sufficiently large $n$. Choose increasing cutoffs $n_j$ so that the $j$-th construction has bounded entropy ratio (with one fixed additional unit of slack) and logarithmic rank ratio at most $h(n)$ for all $n\ge n_j$. On $n_j\le n<n_{j+1}$ use construction $j$. This diagonal sequence has coefficient tending to $B$, exact return, and the stated entropy and rank bounds. The entropy lower bound from Section~2 then gives the claimed order at $B$.
+
+\section{Sharp lower constant from differential positivity}
+\label{sec:lower}
+Let $b<B$ approach $B$ and use the notation $d_b,\omega_b^0$ above, $\lambda=b/V$, and $k_b(t)=e^{\lambda t}K_b(t)$. A compact law $\mu$ from Lemma~\ref{lem:necessary}, supported in $[0,L]$, has a probability tilt proportional to $e^{\lambda y}d\mu(y)$. Rescale that tilted law by $y\mapsto\omega_b^0 y$, yielding $\nu$ supported on $[0,\omega_b^0 L]$. The tilt of $K_b*\mu$ is a nonnegative convolution of $k_b$ with the tilted probability, up to a positive factor. Thus for every smooth compactly supported nonnegative test function $\varphi$,
+\begin{equation}
+ \int d\nu(z)\frac{1}{M}\int k_b(t)\varphi(z+\omega_b^0t)dt\ge0,
+ \label{eq:test}
+\end{equation}
+where $M=\widehat K_b(\lambda)=e^{V\lambda^2/2}d_b/\lambda>0$. Absolute convergence follows from exponential tails and compactness of $\mu$.
+
+The first two signed moments are exact. Differentiating the Laplace function at $\lambda=b/V$, with $b$ held fixed, gives
+\[
+ \frac{\int t k_b(t)dt}{M}=b-1/\lambda,\qquad
+ \frac{\int t^2 k_b(t)dt}{M}=V/d_b+b^2-2b/\lambda+2/\lambda^2.
+\]
+Indeed with $E=e^{V\lambda^2/2}$ the numerator of \eqref{eq:laplace} and its first two derivatives are $Ed_b$, $bEd_b$ and $E(V+b^2d_b)$, respectively. Third absolute moments are uniformly bounded by the same exponential tail estimate as in Section~\ref{sec:sine}; $M=\Theta(d_b)$. Taylor expansion in \eqref{eq:test}, uniformly in $z$, therefore yields
+\[
+ \frac{1}{M}\int k_b(t)\varphi(z+\omega_b^0t)dt
+ =\varphi(z)+\varphi''(z)+O_\varphi(\sqrt{d_b}).
+\]
+In particular the rescaled coefficients of first and second derivatives are $O(\sqrt{d_b})$ and $1+O(d_b)$, and the cubic remainder follows from $(\omega_b^0)^3/M=O(\sqrt{d_b})$.
+
+Suppose a sequence $b_j\uparrow B$ permits such laws with $\omega_{b_j}^0 L_j\le\ell<\pi$. Take a weakly convergent subsequence of $\nu_j$ on $[0,\ell]$. Its limiting law $\nu_*$ satisfies
+\begin{equation}
+ \int(\varphi+\varphi'')d\nu_*\ge0\quad
+ (\varphi\ge0,\;\varphi\in C_c^\infty(\R)).
+ \label{eq:odepositive}
+\end{equation}
+Choose $s>1$ with $s\ell<\pi$ and a nonnegative smooth compact function equal to $\cos(s(z-\ell/2))$ on a neighborhood of $[0,\ell]$, obtained by smooth cutoff inside the interval where cosine is positive. On its support law, $\varphi+\varphi''=(1-s^2)\cos(s(z-\ell/2))<0$. This contradicts \eqref{eq:odepositive}.
+
+To apply the argument to the infimum $C(b)$, any subsequence with scaled coefficient bounded strictly below $\pi$ admits near-infimal protocol sequences and compact laws from Lemma~\ref{lem:necessary}, with at most a fixed positive slack in $L_j$. Since $\omega_{b_j}^0\to0$, this slack preserves a strict bound below $\pi$. The same logic uses any achievable liminf coefficient by taking the relevant protocol subsequence. Hence $\liminf_{b\uparrow B}\omega_b^0 C(b)\ge\pi$. Together with the upper bound,
+\[
+ \lim_{b\uparrow B}\omega_b^0 C(b)=\pi,\qquad
+ \omega_b^0\sim\frac{\sqrt{B^2-b^2}}{V},
+\]
+proving Theorem~\ref{thm:constant}.
+
+\section{The minimal tilted profile}
+\label{sec:rigidity}
+\begin{proposition}[Sine-law rigidity]
+\label{prop:profile}
+Let $b_j\uparrow B$, and suppose compact laws $\mu_j$ as in Lemma~\ref{lem:necessary} are supported in $[0,L_j]$ and achieve $\omega_{b_j}^0 L_j\to\pi$. Tilt by $e^{(b_j/V)y}$, normalize, and push forward by $y\mapsto\omega_{b_j}^0 y$. The resulting probability measures converge weakly to the law with density $\frac12\sin z$ on $[0,\pi]$.
+\end{proposition}
+\begin{proof}
+Every weak subsequential limit $\nu_*$ is supported in $[0,\pi]$ and obeys \eqref{eq:odepositive}. The distribution $T=\nu_*+\nu_*''$ is positive, hence a finite positive Radon measure supported there. For $\delta>0$, take a smooth nonnegative compact test function $\varphi_\delta$ agreeing with $\sin(s_\delta(z+\delta))$ on a neighborhood of $[0,\pi]$, with $s_\delta=\pi/(\pi+2\delta)$. The agreement is possible by cutoff inside a strictly positive sine interval. Then
+\[
+ \int\varphi_\delta\,dT=(1-s_\delta^2)\int\varphi_\delta\,d\nu_*\to0.
+\]
+Uniform convergence on $[0,\pi]$ to $\sin z$ shows $T$ is supported on the endpoints. Thus in the open interval $\nu_*''+\nu_*=0$ as a distribution, so $\nu_*$ has density $A\sin z+C\cos z$ there (the elementary constant-coefficient distributional ODE follows by factoring the two first-order operators). Possible atoms at the endpoints would generate second derivatives of point masses in $T$, impossible for a measure. The jump of the extended density at either endpoint would generate a derivative of a point mass, also impossible, forcing $C=0$. Normalization gives $A=1/2$. All subsequential limits are identical, yielding convergence.
+\end{proof}
+
+This is a rigidity result about compact Gaussian-limit laws, with the two limits taken in the stated order; it does not assert uniqueness of finite-dimensional catalysts. The clipped sine construction matches it in the limit $\alpha\uparrow1$, with sufficiently fine discretization at each fixed coefficient.
+
+\section{Sharp finite-block rank cost}
+\label{sec:coupled}
+We prove Theorem~\ref{thm:coupled} using exact finite-source and finite-output kernels at a saddle point instead of a Gaussian approximation with a residual cdf error. Write $\widehat\lambda_n$ for the scalar comparator's minimizing parameter. It is unique and interior eventually and tends to $\lambda_*$: the comparator derivative tends uniformly to $Vs-B$ and its second derivative to $V>0$ on the fixed positive interval. In particular $\Gamma_n\to0$. Under the theorem's positive-gap assumption set $\bar d_n=1-e^{-\Gamma_n}$ and $\omega_0=\sqrt{2\bar d_n/V}$. We show $\omega_0\log_2R_n^*/\sqrt n\to\pi$.
+
+\subsection{Exact smoothed kernels}
+For any output, not necessarily the spike vector, write $X_n=(I_{p^{\otimes n}}-nH)/\sqrt n$ and $Y_n=(I_{s_n}-nH)/\sqrt n$, each sampled with its Schmidt probabilities (zero entries ignored). Let $W_n$ be independent exponential of rate $a_n=\sqrt n\ln2$ and $Z_n=I_{r_n}/\sqrt n$. The threshold deficit at $T=nH+x\sqrt n$ equals the survival probability of $X_n+Z_n+W_n$ for the source, and of $Y_n+Z_n+W_n$ for the target, by the exact identity
+\[
+ \min\{1,e^{a_n(u-x)}\}=\Pp(u+W_n>x).
+\]
+Hence exact majorization is equivalent to $K_n*\mathcal L(Z_n)\ge0$ for every $x$, where
+\[
+ K_n(t)=\Pp(X_n+W_n>t)-\Pp(Y_n+W_n>t).
+\]
+If $M_X(s)=\E e^{sX_n}$ and $M_Y(s)=\E e^{sY_n}$, direct survival integration gives
+\begin{equation}
+ \widehat K_n(s)=g_n(s)[M_X(s)-M_Y(s)],\qquad
+ g_n(s)=\frac{a_n}{s(a_n-s)},
+ \label{eq:smoothedlaplace}
+\end{equation}
+for $0<\Re s<a_n$, by absolute convergence (the vectors are finite). Uniform integrability of the tilted kernel moments used below follows from moment bounds in a slightly larger positive neighborhood.
+
+\subsection{Arbitrary-output lower bound}
+For any feasible pure output and $0<s<a_n$, the concave power-sum inequality with order $\alpha=1-s/a_n\in(0,1)$ implies $M_Y(s)\le M_X(s)$ after cancelling the catalyst factor. The fidelity Jensen bound proved in Section~\ref{sec:thirdorder} gives also
+\begin{equation}
+ M_Y(s)\ge e^{s b_n}c^{1-s/a_n},\qquad
+ c=1-\eta,\quad b_n=(m_n-nH)/\sqrt n,
+ \label{eq:jensenlower}
+\end{equation}
+for $\alpha>1/2$. Uniformly in a fixed compact real neighborhood of $\lambda_*$, including first two derivatives, the bounded-iid log moment expansion gives
+\[
+ \ln M_X(s)=Vs^2/2+\kappa_3s^3/(6\sqrt n)+O(1/n).
+\]
+At the comparator minimizer $\widehat\lambda_n$, the Rényi bounds give $\Gamma_n\ge0$ and
+\begin{equation}
+ 0\le\ln(M_X(\widehat\lambda_n)/M_Y(\widehat\lambda_n))
+ \le\Gamma_n,\qquad
+ M_Y(\widehat\lambda_n)=ce^{\lambda_*B}(1+o(1)).
+ \label{eq:nearjensen}
+\end{equation}
+
+We require control of the output's tilted variance, not just its mass. Let $p_n=2(1-\widehat\lambda_n/a_n)\in[3/2,2]$ eventually, $A_0=\sqrt c$, and $u_j=\sqrt{Ms_j^\downarrow}$ on the top $M=2^{m_n}$ slots (including padding). Write $\E_{\rm count}$ for uniform averaging over those slots. Fidelity gives $\E_{\rm count}u\ge A_0$. The normalized powers satisfy
+\[
+ A_0^{p_n}\le\E_{\rm count}u^{p_n}
+ \le e^{-\widehat\lambda_n b_n}M_Y(\widehat\lambda_n)
+ \le A_0^{p_n}+O(\Gamma_n).
+\]
+The tangent residual $R_p(u)=u^p-A_0^p-p A_0^{p-1}(u-A_0)$ is nonnegative. Its counting mean is $O(\Gamma_n)$ by the preceding inequalities. Uniformly in $p\in[3/2,2]$, there exists $r>0$ with $R_p(u)\ge r u^p$ whenever $|u-A_0|\ge A_0/2$. Indeed for $v=u/A_0>0$ the ratio is $[v^p-1-p(v-1)]/v^p$, strictly positive off $v=1$, tending uniformly to one at infinity and to infinity at zero; the rest is compact. The inequality at $u=0$ is immediate.
+
+The law of $Y_n$ tilted by $e^{\widehat\lambda_nY_n}$ therefore gives $O(\Gamma_n)$ mass to the top slots outside $[A_0/2,3A_0/2]$ in $u$, and the same bound to slots outside the top $M$ by the normalized power-sum gap. On the remaining slots $Y_n=b_n-(2/\sqrt n)\log_2u_j\to B$ uniformly. Thus the tilted output law converges weakly to the point mass at $B$. Choose $r_0>0$ small with $\lambda_*-2r_0>0$. The Rényi bounds $M_Y(s)\le M_X(s)$ for $|s-\widehat\lambda_n|\le2r_0$ supply uniformly bounded two-sided exponential moments at rate $2r_0$ under the $\widehat\lambda_n$ tilt (its normalizing mass is bounded below). By weak convergence and uniform tail control, the tilted moments $\E_{\widehat\lambda_n}[e^{tY_n}Y_n^j]$ converge uniformly in $|t|\le r_0$, $j\le2$, to $e^{tB}B^j$; on compact $Y_n$ this follows by uniform continuity, and the exponential slack bounds the tails. Consequently $M_Y$ and its derivatives through order two converge uniformly to those of $ce^{sB}$ on the smaller fixed interval $[\lambda_*-r_0/2,\lambda_*+r_0/2]$. The source tilted mean/variance converge there to $Vs,V$, and the output's to $B,0$.
+
+For large $n$, $\ln(M_X/M_Y)$ has second derivative converging uniformly to $V>0$ on this interval and first derivative at $\lambda_*$ tending to zero. Its unique local minimizing saddle $\lambda_n$ is interior and $\lambda_n\to\lambda_*$. The tilted source and target means match there; denote the common bounded mean by $m_n^{\rm tilt}$. Put $q_n=M_Y(\lambda_n)/M_X(\lambda_n)$ and $d_n=1-q_n$. By majorization and \eqref{eq:nearjensen} (the local minimizing interval contains $\widehat\lambda_n$ eventually),
+\[
+ 0\le d_n\le \bar d_n,
+\qquad \operatorname{Var}_{\lambda_n}(X_n)-q_n\operatorname{Var}_{\lambda_n}(Y_n)\to V.
+\]
+No lower bound on $d_n$ is needed.
+
+For $k_n(t)=e^{\lambda_n t}K_n(t)$ define the positive upper mass scale $\overline M_n=g_n(\lambda_n)M_X(\lambda_n)\bar d_n$. Then $\overline M_n\asymp\bar d_n$. By \eqref{eq:smoothedlaplace} and the matched means,
+\begin{align*}
+ \frac{\widehat K_n(\lambda_n)}{\overline M_n}&=\theta_n=d_n/\bar d_n\in[0,1],\\
+ \frac{\widehat K_n'(\lambda_n)}{\overline M_n}
+ &=\theta_n\bigl[g_n'(\lambda_n)/g_n(\lambda_n)+m_n^{\rm tilt}\bigr]=O(1),\\
+ \frac{\omega_0^2}{2}\frac{\widehat K_n''(\lambda_n)}{\overline M_n}&\longrightarrow1.
+\end{align*}
+For the last identity, write $N=M_X-M_Y$. At the saddle $N''=M_X(\operatorname{Var}_{\lambda_n}X_n-q_n\operatorname{Var}_{\lambda_n}Y_n)+(m_n^{\rm tilt})^2N$. The derivatives of $g_n$ are uniformly bounded and $g_n$ bounded below there. Uniform absolute third moments of $k_n$ follow by $|K_n|\le1$ on the left and exponential tail bounds on both smoothed variables using a fixed rate larger than all these tilts on the right; the moment bounds above hold on a wider positive interval.
+
+Tilt the catalyst by $e^{\lambda_n Z_n}$, normalize, rescale by $\omega_0$ and denote the resulting law by $\nu_n$. Test the nonnegative convolution against $\varphi(\omega_0 x)$ as in Section~\ref{sec:lower}, and divide by $\overline M_n$ rather than by the actual (possibly much smaller) mass. Uniform Taylor gives
+\[
+ 0\le\int[\theta_n\varphi(z)+\varphi''(z)+o(1)]d\nu_n(z)
+ \le\int[\varphi(z)+\varphi''(z)+o(1)]d\nu_n(z)
+\]
+for nonnegative smooth compact $\varphi$. Here the first derivative contribution is $O(\omega_0)$, the second coefficient tends to one and the third remainder is $O(\omega_0^3/\overline M_n)=O(\sqrt{\bar d_n})$.
+
+If $\omega_0\log_2 R_n/\sqrt n\le\ell<\pi$ along a subsequence, let $L_n=\log_2R_n/\sqrt n$. Fix $\Lambda>\sup\lambda_n$ eventually and put $h_n=2\Lambda L_n/(a_n-\Lambda)+1$. Then $\omega_0h_n\to0$, even if $L_n$ is large compared with $\sqrt n$. The unnormalized tilted mass on $Z_n>L_n+h_n$ is at most
+\[
+ R_ne^{-(a_n-\lambda_n)(L_n+h_n)}
+ \le e^{-\Lambda L_n-a_n+\Lambda}\to0 ,
+\]
+and the tilt normalization is at least one. Thus the rescaled law has a weak subsequential probability limit supported on $[0,\ell]$. Passing the inequality to the limit gives \eqref{eq:odepositive}, contradicted by the same cosine test for length $\ell<\pi$. This proves the normalized lower bound for arbitrary output.
+
+\subsection{Exact-kernel clipped-sine upper bound}
+Choose the explicit spike output at $M$ with mass $\eta$ and flat mass $c$. Its generator is
+\[
+ M_Y(s)=\eta e^{s z_{\rm sp}}+c e^{s z_{\rm fl}},\quad
+ z_{\rm sp}=-H\sqrt n+O(n^{-1/2}),\quad
+ z_{\rm fl}=B-(D_n+\log_2c)/\sqrt n+o(n^{-1/2}),
+\]
+where the flat correction from $M-1$ is exponentially small. The spike term relative to the flat term is $O(e^{-\lambda_*H\sqrt n/3})$ uniformly on the comparator interval for large $n$. Its first two derivatives only add polynomial factors, hence they are $O(e^{-\kappa_0\sqrt n})$ there. The flat correction from $M-1$ satisfies the same bound. Therefore the spike log-ratio differs from the scalar comparator function by $O(e^{-\kappa_0\sqrt n})$ uniformly there, also with first two derivatives. Its matched-mean saddle $\lambda_n\to\lambda_*$ is the interior minimizer on that interval for large $n$, so its gap differs from the comparator minimum $\Gamma_n$ by $O(e^{-\kappa_0\sqrt n})$. Consequently $d_n=1-M_Y(\lambda_n)/M_X(\lambda_n)\sim\Gamma_n\sim\bar d_n>0$, under the assumed separation.
+
+Fix $0<\alpha<1$, now a sine-construction parameter, and put $\omega=\sqrt{2\alpha d_n/V}$ and $L=\pi/\omega$. For the clipped sine $f(y)=\sin(\omega y){\bf1}_{[0,L]}(y)$, use the exact $k_n=e^{\lambda_nt}K_n(t)$. The full sine convolution is $\mathrm{Im}(e^{i\omega x}\widehat K_n(\lambda_n-i\omega))$. At the saddle the common mean $m_n^{\rm tilt}$ is bounded, the tilted source variance tends to $V$, and the tilted target variance is exponentially small. Their centered characteristic functions, with uniformly bounded third absolute moments, give
+\begin{align*}
+ &\frac{M_X(\lambda_n-i\omega)-M_Y(\lambda_n-i\omega)}
+ {M_X(\lambda_n)e^{-i\omega m_n^{\rm tilt}}}\\
+ &\qquad=d_n-[\operatorname{Var}_{\lambda_n}(X_n)-q_n\operatorname{Var}_{\lambda_n}(Y_n)]\omega^2/2+O(\omega^3)
+ =(1-\alpha+o(1))d_n+O(\omega^3).
+\end{align*}
+The leading centered second-order terms are real, and the imaginary part is $O(\omega^3)$. The expression has positive real part of order $d_n$ and hence argument $O(\omega^3/d_n)=O(\omega)$, without any comparison between $\omega$ and $n^{-1/2}$. Multiplication by $g_n(\lambda_n-i\omega)$ in \eqref{eq:smoothedlaplace} and the common-mean phase gives exact representation of the full sine convolution as $C_n d_n\sin(\omega(x-s_n'))$, with $C_n$ bounded below by a positive constant and $s_n'$ uniformly bounded.
+
+The kernel $K_n$ is nonnegative outside a fixed compact interval $[-A_1,A_1]$. On the left, the source threshold score at $x\le-A_1$ is at most $\Pp(X_n\le-A_1)<\eta/2$ by the CLT and a large fixed $A_1$. If the threshold is below $n\min_i(-\log_2 p_i)$ the source score is zero; above it, the target's spike alone contributes $\eta-o(1)$ uniformly. On the right, at fixed $x=A_1>B+2$ all target entries are active and its deficit $M2^{-T}$ is exponentially small in $\sqrt n$, whereas the source deficit is at least $\Pp(X_n>A_1)$, bounded below by CLT. Scaled-deficit monotonicity then propagates the inequality to all larger thresholds. This proves the kernel sign tails without a residual error estimate.
+
+As in the lower proof, $k_n$ has uniformly bounded exponential absolute tails. It converges in weighted $L^1$ with weight $1+|t|$ to the critical Gaussian kernel $k_B$, by the CLT, $W_n\to0$, and the output's spike escaping left while its flat information tends to $B$ (pointwise except at $B$, then dominated convergence). Fix $A>\max(A_1+2,B+2,|b_0|+1,2\sup_n|s_n'|+1)$, with $\Phi(-A/\sqrt V)<\eta/2$. On $[-A,A]$ and $[L-A,L+A]$, the normalized clipped-sine convolution $k_n*f/\omega$ tends uniformly to the left and reflected critical ramps from Section~\ref{sec:sine}, both strictly positive on compact intervals. This follows from weighted $L^1$ convergence, $f/\omega\to y_+$ locally uniformly and global domination by $|y|$, with reflection $f(L-y)=f(y)$. On the middle $[A,L-A]$, the full sine is at least a constant times $d_n\omega\min(x,L-x)$. Discarding the first exterior halfwaves on $[-L,0]\cup[L,2L]$ helps, since the sine is nonpositive and corresponding kernel arguments are in the nonnegative sign tails. Farther tails cost $O(e^{-c_1L})=o(d_n\omega)$, since $d_n\omega$ is order $L^{-3}$. Thus
+\[
+ (k_n*f)(x)\ge c_2d_n\omega\qquad(-A\le x\le L+A)
+\]
+for some fixed $c_2>0$ and all large $n$.
+
+Partition $[0,L]$ into equal bins of widths $h'\in[h/2,h]$, $h=d_n^2n^{-3}$, with midpoints $y_j$ and bin sine masses $A_j>0$. Set $\mathcal N=\sum_j A_j e^{-\lambda_n y_j}$ and $q_j=A_j e^{-\lambda_n y_j}/\mathcal N$. The same endpoint sine bounds and exponential tilt as in Section~\ref{sec:sine} give $c_0\omega\le\mathcal N\le C_0\omega$ for fixed positive $c_0,C_0$ and $q_j\ge c_3 h^2e^{-\lambda_n y_j}$ uniformly. The exact smoothed kernel $k_n$ has bounded total variation uniformly: for either smoothed variable $U$, weighted survival $e^{\lambda_nt}\Pp(U>t)$ is absolutely continuous; the two parts of its variation (weight derivative and absolute survival derivative) each integrate to $\E e^{\lambda_n U}$, bounded uniformly. Thus bin oscillation gives discretization error
+\[
+ \left|\sum_j A_j k_n(x-y_j)-(k_n*f)(x)\right|\le2h\operatorname{TV}(k_n)=o(d_n\omega),
+\]
+by this adaptive mesh. The smoothed kernel is also globally $O(\sqrt n)$-Lipschitz: the survival derivative for $U_0+W_n$ is almost everywhere
+$-a_n\E[e^{-a_n(t-U_0)}{\bf1}_{U_0\le t}]$. Multiplied by $e^{\lambda_nt}$ its magnitude is at most $a_n\E e^{\lambda_n U_0}$, as $a_n>\lambda_n$. The weighted survival itself is uniformly bounded by the corresponding generator. This proves the Lipschitz bound.
+
+Put $P_n=n^{10}d_n^{-8}$ and choose exact integer multiplicities $R_j=\lceil P_nq_j2^{\sqrt n y_j}\rceil$ with entries $q_j/R_j$. The lower bound on $q_j$ implies $P_nq_j2^{\sqrt n y_j}\ge c_4n^4d_n^{-4}$, so each group information equals $\log_2P_n+\sqrt n y_j+e_j$ with $0\le e_j=O(n^{-4}d_n^4)$. Set $y'_j=y_j+e_j/\sqrt n$. The common information shift cancels in convolution comparisons. The actual kernel comparison multiplied by $\mathcal N e^{\lambda_n x}$ is
+\[
+ \sum_j A_j e^{\lambda_n(y'_j-y_j)}k_n(x-y'_j).
+\]
+Its difference from the unshifted sum is $O(L(1+\sqrt n)\max_j|y'_j-y_j|)=O(Ln^{-4}d_n^4)=o(d_n\omega)$, by the kernel Lipschitz bound, bounded sup norm and $\sum A_j\le L$. Hence the strict central margin survives the exact realization. Outside $[-A,L+A]$, every shifted kernel argument is in its nonnegative sign tails because $y'_j\in[0,L+o(1)]$ and $A>A_1+2$. By the exact smoothing identity, every majorization threshold is satisfied, giving exact Nielsen conversion.
+
+Finally $\sum R_j\le P_n2^{\sqrt nL}+\lceil L/h\rceil$, so $\log_2R_n\le\sqrt n L+O(\log n+\log(1/d_n))$. This overhead is $o(\sqrt n L)$ regardless of the speed of $d_n\downarrow0$. Since $d_n/\bar d_n\to1$, letting $\alpha\uparrow1$ yields the sharp normalized upper limit $\pi$, complementing the lower.
+
+For the corollary expressed in absolute deficit, the exact comparator minimizer obeys $\widehat\lambda_n-\lambda_*=O((|D_n|+1)/\sqrt n)$ when $D_n=o(\sqrt n)$, by the derivative expansion and limiting positive second derivative. Consequently
+\[
+ \Gamma_n=\frac{\lambda_*(D_n-D_{\rm crit})}{\sqrt n}
+ +O\bigl((D_n^2+1)/n\bigr).
+\]
+If $\Delta_n>0$ and $\Delta_n\sqrt n\to\infty$ the error is $o(\Delta_n/\sqrt n)$: for bounded $\Delta_n$ this follows from the separation assumption, and for unbounded $\Delta_n$ from $\Delta_n=o(\sqrt n)$. Thus the exact-gap theorem gives precisely the stated absolute-deficit rank law. No conclusion is claimed for gaps comparable to or below the exponential separation scale of the exact comparator.
+
+\section{Sharp third-order location of the catalytic yield}
+\label{sec:thirdorder}
+We prove Theorem~\ref{thm:thirdorder}. For completeness we give a direct all-order argument at bounded deficits, separate from the stronger rank construction of Section~\ref{sec:coupled}; it invokes the classical catalytic majorization theorem and needs no quantitative catalyst size.
+
+\subsection{Necessary inequality for arbitrary output}
+Write $c=1-\eta$, $\lambda_*=B/V$. For $1/2<\alpha<1$, concavity of $x^\alpha$ and exact majorization imply $(\sum_i p_i^\alpha)^n\ge\sum_j s_j^\alpha$, since the finite positive catalyst factor cancels. Fidelity to uniform rank $M=2^{m_n}$ implies $\sum_{j\le M}\sqrt{s_j^\downarrow}\ge\sqrt{cM}$ with zero padding if needed. Jensen for the convex power $x^{2\alpha}$ across these $M$ terms gives
+\[
+ \sum_j s_j^\alpha\ge c^\alpha M^{1-\alpha}.
+\]
+Take $\alpha=1-\lambda_*/(\sqrt n\ln2)$, which lies in $(1/2,1)$ eventually. The bounded information law yields the log moment expansion
+\[
+ n\ln\sum_i p_i^\alpha
+ =\lambda_* H\sqrt n+V\lambda_*^2/2+\kappa_3\lambda_*^3/(6\sqrt n)+O(1/n).
+\]
+The lower bound on the output's log power sum is $\alpha\ln c+(1-\alpha)m_n\ln2$. Since $V\lambda_*^2/2=\lambda_*B+\ln c$, cancellation gives $D_n\ge D_{\rm crit}-O(n^{-1/2})$.
+
+\subsection{Strict all-order sufficiency}
+Assume $D_n=O(1)$ and $\liminf D_n>D_{\rm crit}$. Use the spike vector $s=(\eta,c/(M-1),\ldots,c/(M-1))$, already shown to have squared fidelity exceeding $c$ eventually. Since $p$ is nonuniform, $H<\log_2 D$, hence $M<D^n$ for large $n$. Pad $s$ with zeros to dimension $D^n$, while the source has full support. They are not permutations.
+
+Put $\mu=H\ln2>0$, $\mu_{\min}=\min_i(-\ln p_i)>0$, $\psi(t)=\ln\E e^{tI_p\ln2}$, $A_0=-\ln\eta$, and $B_n'=\ln(M-1)-\ln c=n\mu+B\ln2\sqrt n+O(1)$. For $\alpha=1-t$, the log source power sum is $n\psi(t)$ and the target power sum is $\eta e^{tA_0}+ce^{tB_n'}$.
+
+For $0<\alpha<1$ (so $0<t<1$), divide into four regimes, with fixed constants $T$ large, $l>0$ small, and $K$ large.
+\begin{enumerate}
+\item If $0<t\le T/n$, the source power sum is at least $e^{n\mu t}$ by Jensen. Its difference from the target is bounded below by
+\[
+ \eta(e^{n\mu t}-1)-\eta(e^{tA_0}-1)-c(e^{tB_n'}-e^{n\mu t}).
+\]
+The first term is at least $\eta n\mu t$; the other two terms have absolute magnitudes $O_T(t)$ and $O_T(\sqrt n\,t)$ uniformly in this regime, by bounded exponential arguments and $B_n'-n\mu=O(\sqrt n)$. Thus the difference is strictly positive, even as $t\to0$.
+\item If $T/n\le t\le l/\sqrt n$, then $B_n'-A_0\ge n\mu/2$ eventually, and the target log power sum is at most $tB_n'+\ln\widetilde c$ with $\widetilde c=c+\eta e^{-T\mu/2}<1$. The source log is at least $n\mu t$. Choose $l$ so small that $l(B\ln2+1)<-\ln\widetilde c/2$. This gives uniform strict dominance.
+\item If $l/\sqrt n\le t\le K/\sqrt n$, put $\lambda=t\sqrt n\ln2$, on a fixed compact positive interval containing $\lambda_*$ in its interior (choose $l,K$ accordingly). The spike contribution relative to the flat target is exponentially small in $\sqrt n$. Uniform Taylor expansion gives the log source minus log target:
+\[
+ \frac{V}{2}(\lambda-\lambda_*)^2
+ +\frac{\lambda(D_n+\log_2 c)+\kappa_3\lambda^3/6}{\sqrt n}
+ +O(1/n).
+\]
+The bracket at $\lambda_*$ is $\lambda_*(D_n-D_{\rm crit})$, bounded below by a positive constant eventually. The bracket is uniformly Lipschitz on the compact interval because $D_n$ is bounded. Thus it is positive on a fixed neighborhood of $\lambda_*$; outside that neighborhood the leading quadratic has a positive lower bound. The entire difference is strictly positive.
+\item If $K/\sqrt n\le t<1$, the second derivative $\psi''(t)$ is the variance of the natural-unit information under a finite exponential tilt. Nonuniformity gives its positive minimum on $[0,1]$, so $\psi(t)-\mu t\ge at^2$ for some $a>0$. The target log is at most $tB_n'$ eventually since $B_n'>A_0$. The gap is at least $ant^2-t(B_n'-n\mu)>0$ for sufficiently large fixed $K$.
+\end{enumerate}
+This covers all concave orders, uniformly for sufficiently large $n$.
+
+For $\alpha>1$ put $t=\alpha-1>0$. On $0<t\le T/n$, the source log is $n\psi(-t)\le-n\mu t+O(nt^2)$, and the target log is at least $-t(\eta A_0+cB_n')$ by Jensen. The difference $n\mu-\eta A_0-cB_n'=\eta n\mu+O(\sqrt n)$ gives strict source log smaller than target there. For $t\ge T/n$, the source power sum is at most $e^{-n\mu_{\min}t}$, whereas the target is at least $e^{-(1+t)A_0}$. Choose $T>2A_0/\mu_{\min}$ as well, so $(n\mu_{\min}-A_0)t>A_0$ for large $n$. This proves the strict convex-order inequality for every $\alpha>1$, including unbounded orders. At $\alpha=1$ the source entropy in natural units is $n\mu$, and the target has entropy $\eta A_0+cB_n'=cn\mu+O(\sqrt n)$, strictly smaller.
+
+The strict all-order catalytic majorization criterion of Klimesh (Theorem 2 of~\cite{klimesh}, independently characterized in~\cite{turgut}) applies to these same-length nonpermuted vectors, of which only the target contains zeros. In its notation the foregoing inequalities are precisely $f_r(p^{\otimes n})<f_r(s)$ for every real $r>0$, with the entropy inequality at $r=1$. For $r\le0$ the target's padded zeros give $f_r(s)=+\infty$ and the full-support source is finite, as in the theorem's convention. Hence a finite catalyst exists; Nielsen gives deterministic exact return. No catalyst size follows from this all-order argument; Section~\ref{sec:coupled} establishes that size under its quantitative separation hypothesis. The rounded yield sandwich follows by choosing the lower integer target in Theorem~\ref{thm:thirdorder} and applying the arbitrary-output necessity for the upper integer bound. We do not decide equality within a vanishing deficit slack.
+
+\section{Exact resource-curve characterizations}
+\label{sec:variational}
+We prove Theorem~\ref{thm:variational}. Its necessary condition is a convolution feasibility problem, but sufficiency requires a strict margin and actual finite multiplicities. This distinction matters for the entropy optimum, which can occur for a law of unbounded support.
+
+\paragraph{Compact feasibility and strictification.}
+For bounded rank coefficients, Lemma~\ref{lem:necessary} proves necessity of compact convolution feasibility (taking any positive slack in the subsequential rank bound). Such laws are nonempty for $b<B$ by Lemma~\ref{lem:compact}. Their feasible lengths form an upward-closed set containing its infimum: if $L_j\downarrow L_*$ are feasible, choose laws $\mu_j$ supported on $[0,L_j]$ and take a weak subsequence on a fixed compact interval. The limit is supported on $[0,L_*]$. The Gaussian survival convolution passes to the limit by bounded continuity, and the shifted tail probability passes at every threshold avoiding atoms of the limiting law. This excludes only countably many thresholds. Removing also the union of the exceptional null sets for the countably many original inequalities proves feasibility of the limit. This argument also applies when $b_j\to b$.
+
+Let $\mu$ be any feasible law at $b$ on $[0,\infty)$, compact or otherwise. With $Y\sim\mu$, set $S(x)=\Pp(G+Y>x)$. This function is continuous and strictly decreasing, since the Gaussian density is strictly positive. The shifted tail $\Pp(Y>x-b)$ is right-continuous, hence so is $K_b*\mu$. Almost-everywhere nonnegativity thus implies nonnegativity everywhere. For $c<b$ put $t=(b-c)/2>0$. The strict slack inequality
+\begin{equation}
+ (K_c*\mu)(x)
+ = S(x)-(1-\eta)\Pp(Y>x-c)
+ \ge S(x)-S(x+t)>0
+ \label{eq:slack}
+\end{equation}
+follows from $x-c>x+t-b$ and feasibility at $x+t$. Its last bound has positive infimum on each compact interval.
+
+If $\mu$ is supported on $[0,L]$, quantize upward within $[0,L]$ (including $L$ as the last partition endpoint), to a finite law of $Y_h$ with $Y\le Y_h\le Y+h$ and $h<b-c$. Then $\Pp(G+Y_h>x)\ge S(x)$ and $\Pp(Y_h>x-c)\le\Pp(Y>x-(c+h))$. The quantized law consequently has $K_c$ convolution at least $K_{c+h}*\mu$, which enjoys the same strict compact margin by \eqref{eq:slack}. No continuity of the law of $Y$ is needed. Now choose coefficients $b'_j<c_j<b$ with $b'_j\uparrow b$, and apply Lemma~\ref{lem:lift} to these finite laws, all in the same $[0,L]$. By diagonalizing sufficiently large block cutoffs, the target coefficient tends to $b$ and the logarithmic rank coefficient has limsup at most $L$. This proves the first variational equality, including attainment in the asymptotic sequence sense and the equivalence with liminf.
+
+\paragraph{Finite-mean feasibility.}
+For any sequence whose entropy coefficient is bounded along a subsequence, the laws of $Z_n/\sqrt n$ are tight by Markov's inequality. A further weak limit $\mu$ on $[0,\infty)$ has mean at most the subsequential liminf entropy coefficient, by lower semicontinuity of the nonnegative first moment. The soft-threshold CLT and heavy-output argument of Lemma~\ref{lem:necessary} still applies: it uses weak convergence and the continuous Gaussian sum, not compact support. Hence $K_b*\mu\ge0$ almost everywhere. Conversely, finite-mean feasibility is nonempty for $b<B$ by compact strict convolution, and at $B$ by weak limits of the near-critical sine laws from Section~\ref{sec:sine} (their first moments are uniformly bounded). The minimal mean of such laws is attained: take a minimizing sequence, use Markov tightness, pass the convolution inequalities at thresholds avoiding limit atoms as above, and use lower semicontinuity of the first moment.
+
+It remains to show finite-mean feasibility sufficient for the claimed entropy coefficient. Fix a feasible law $\mu$ at $b\le B$ with finite first moment. Choose $c<b$ and a finite compact strict convolution probability $\xi_c$ from Lemma~\ref{lem:compact}. Let $\mu_{\le L}$ be the restriction of $\mu$ to $[0,L]$, with missing mass $t_L=\mu((L,\infty))$. Choose a constant $D_0>0$ so that $K_c(t)\ge\eta/2$ for $t\le B-D_0$, possible by its left limit $\eta$. Denote by $\tau_a\xi$ translation of a probability by $a$. Form the unnormalized compact law
+\[
+ \sigma_L=\mu_{\le L}+\frac{2t_L}{\eta}\tau_{L+D_0}\xi_c .
+\]
+For $x\le L+B$, removing the tail from $K_c*\mu$ loses at most $t_L$ (since $K_c\le1$), and every argument of the patch is at most $B-D_0$, so its contribution is at least $t_L$. Thus $K_c*\sigma_L\ge K_c*\mu>0$ on that region. For $x>L+B$, the retained kernel arguments exceed $B$ and hence contribute positively, while the patch itself has positive convolution everywhere when present. Take $L$ large enough that the retained mass is nonzero; if $t_L=0$, no patch is needed. Compact lower bounds follow from \eqref{eq:slack} on the first region and continuity of the positive tail for the retained portion on the second. Normalize by the total mass $1-t_L+2t_L/\eta\to1$. The normalized mean tends to $\int y\,d\mu$ because the retained first moment tends to the full mean and
+\[
+ \frac{2t_L}{\eta}\bigl(L+D_0+\E_{\xi_c}Y\bigr)\longrightarrow 0.
+\]
+Here $Lt_L\le\int_{y>L} y\,d\mu\to0$ follows from the finite first moment, with $c$ and $\xi_c$ fixed at this step. The support length can increase; this construction optimizes mean rather than support.
+
+Choose another coefficient $c'<c$ and quantize upward this compact normalized law at mesh $h<c-c'$ as above. The strict compact convolution margin for $K_{c'}$ is retained and the mean changes by at most $h$. Apply Lemma~\ref{lem:lift} to any $b'<c'$. Along $b'_j<c'_j<c_j<b$ tending to $b$, choose $L_j$ large and mesh small so that the achieved mean coefficient is at most the original mean plus $1/j$; then take sufficiently large finite-block cutoffs for the entropy ratio to be within an additional $1/j$. Diagonalization proves exact achievability at coefficient $b$ with limsup entropy ratio at most $\int y\,d\mu$. The necessary condition for liminf and sufficient condition for limsup establish the second equality of Theorem~\ref{thm:variational}.
+
+\paragraph{Properties of the curves.}
+Monotonicity follows because $K_b$ is decreasing in $b$. Left continuity follows by taking minimizing laws along $b_j\uparrow b$, using the weak compactness arguments above and, in the entropy case, lower semicontinuity of the first moment. Right continuity is not asserted. Both are zero for $b\le b_0$ (the point mass at zero is feasible); for $b>b_0$ the point mass is infeasible, since $K_b<0$ on $(b_0,b)$. Attainment then gives strict positivity of their respective optima. At $B$ compact-law feasibility fails by Section~\ref{sec:limit}, whereas finite-mean feasibility holds as proved above. These variational formulas determine resource curves exactly as optimization problems; they do not yet evaluate their values away from the limiting regimes studied here.
+
+\section{Sharp onset at the unassisted coefficient}
+Let $F_V$ and $g_V$ be the cdf and density of $N(0,V)$, and define the largest backward secant slope
+\[
+ A(t)=\sup_{y>0}\frac{F_V(t)-F_V(t-y)}{y}.
+\]
+The variational forms also yield exact leading constants at the opposite endpoint from Theorem~\ref{thm:constant}.
+
+\begin{theorem}[Onset constants]
+\label{thm:onset}
+As $b\downarrow b_0$ from above,
+\[
+ C(b)\sim b-b_0,\qquad
+ E_*(b)\sim\frac{g_V(b_0)}{A(b_0)}(b-b_0).
+\]
+The entropy coefficient factor is one if $\eta\le1/2$, and strictly less than one if $\eta>1/2$.
+\end{theorem}
+\begin{proof}
+Put $\delta=b-b_0>0$. If a compact feasible law has supporting interval $[0,L]$ with $L<\delta$, take $x\in(b_0+L,b)$. Every argument $x-y$ then lies within the negative interval $(b_0,b)$ of $K_b$, contradicting feasibility. Thus $C(b)\ge\delta$.
+
+For an upper bound choose fixed constants $K>2\sup g_V/(1-\eta)$ and $k>K$. Put $a=K\delta$, $L=\delta+k\delta^2$, and use the two-point law $(1-a)\delta_L+a\delta_0$, where $\delta_z$ denotes a point mass at $z$. For small $\delta$, $a\in(0,1)$. At $x<b$ both threshold steps are active, so the expectation $\E F_V(x-Y)$ is bounded above by its left limit at $b$, namely
+\[
+ (1-a)F_V(b-L)+a F_V(b)
+ =\eta+g_V(b_0)(K-k)\delta^2+o(\delta^2)<\eta .
+\]
+For $b\le x<b+L$ the atom at zero contributes at least $a\Pp(G>b+L)\ge a(1-\eta)/2$ eventually, whereas the other contribution is at least $-\delta\sup g_V$. The choice of $K$ gives positivity, and for $x\ge b+L$ both terms are positive. Thus the law is feasible and $C(b)\le L$, proving the first asymptotic equivalence.
+
+For entropy, let $Y$ have any feasible nonnegative law at $b$. Taking $x\uparrow b$ from below, all step arguments are active, so dominated convergence yields $\E F_V(b-Y)\le\eta$. By the definition of $A$ this implies
+\[
+ \E Y\ge\frac{F_V(b)-\eta}{A(b)} .
+\]
+The secant supremum is positive and continuous: for each $y>0$ the quotient equals $\int_0^1 g_V(t-sy)\,ds$, and these functions are uniformly Lipschitz in $t$ with constant $\sup |g_V'|$. Hence the lower asymptotic ratio for $E_*(b)/\delta$ is at least $g_V(b_0)/A(b_0)$.
+
+Conversely, fix any $y>0$ and let $a_b=[F_V(b)-\eta]/[F_V(b)-F_V(b-y)]$. For small $\delta$, $0<a_b<1$ and $a_b\to0$. The two-point law $(1-a_b)\delta_0+a_b\delta_y$ has $\E F_V(b-Y)=\eta$ exactly. Its convolution is nonnegative for $x<b$ by monotonicity; for $b\le x<b+y$, the zero atom contributes at least $(1-a_b)\Pp(G>b+y)$, bounded away from zero at fixed $y$ as $b\downarrow b_0$, whereas the rare atom contributes at least $-a_b$. At $x\ge b+y$ both terms are positive. Hence this law is feasible, with mean $a_b y$. It gives
+\[
+ \limsup_{b\downarrow b_0}\frac{E_*(b)}{\delta}
+ \le\frac{g_V(b_0)y}{F_V(b_0)-F_V(b_0-y)}
+\]
+for every fixed $y>0$; take the infimum. If $b_0\le0$, the density is nondecreasing on $(-\infty,b_0]$, so $A(b_0)=g_V(b_0)$ by $y\downarrow0$. If $b_0>0$, averaging $g_V$ a little left of $b_0$ strictly increases it, so $A(b_0)>g_V(b_0)$. This proves the theorem.
+\end{proof}
+
+\section{Entropy bounds at saturation}
+\label{sec:criticalentropy}
+The critical entropy optimizer need not have the gamma density suggested by the exponentially tilted sine limit. We give explicit upper and lower bounds, and an exact small-error asymptotic. To emphasize the error dependence write $E_{*,\eta}(B)$ for the entropy coefficient at $B=B(\eta)$.
+
+\begin{theorem}[Critical entropy bounds]
+\label{thm:criticalentropy}
+Let $\lambda=B/V$. For each fixed $\eta\in(0,1)$ there exists an explicit $a>0$ such that
+\begin{align*}
+ E_{*,\eta}(B)&\ge
+ \max\left\{\frac{F_V(B)-\eta}{A(B)},
+ \frac{(1-\eta)B-Vg_V(b_0)}{\eta}\right\},\\
+ E_{*,\eta}(B)&\le
+ \frac{2/\lambda^3+a/\lambda^2}{1/\lambda^2+a/\lambda+a^2/2}
+ <\frac{2}{\lambda}.
+\end{align*}
+At fixed $V$, as $\eta\downarrow0$ after taking the fixed-error block limit,
+\[
+ E_{*,\eta}(B)\sim\frac{2V}{B}\sim\sqrt{\frac{2V}{\eta}}.
+\]
+\end{theorem}
+\begin{proof}
+For a feasible finite-mean law of $Y\ge0$ at coefficient $B$, the argument from Theorem~\ref{thm:onset} gives the first lower bound by taking $x\uparrow B$ and using $A(B)\E Y\ge F_V(B)-\E F_V(B-Y)$. For the second, integrate the survival inequality $\Pp(G+Y>x)\ge(1-\eta)\Pp(B+Y>x)$ over $x\ge t$, where $t=b_0<B$. By Tonelli and the finite first moment,
+\[
+ \E(G+Y-t)_+\ge (1-\eta)(B+\E Y-t).
+\]
+The left side equals $\E Y-t+\E(t-G-Y)_+$. By $Y\ge0$ its last term is at most $\E(t-G)_+=t\eta+Vg_V(t)$. Rearrangement yields the second lower bound.
+
+For the upper bound use the critical tilted kernel $k_B$ and its positive ramp response $R$ from Section~\ref{sec:sine}, and put $Q(x)=\int_{-\infty}^x k_B(t)\,dt$. Consider an unnormalized measure with density $e^{-\lambda y}(y+a)$ on $y\ge0$ and a point mass $a^2/2$ at zero. Its $K_B$ convolution equals
+\[
+ e^{-\lambda x}\left[R(x)+aQ(x)+(a^2/2)k_B(x)\right].
+\]
+For $x\le b_0$ all terms are nonnegative and $R>0$. For $x\ge B$, the vanishing moments give $Q(x)=-\int_x^\infty k_B(t)dt$ and $R(x)=\int_x^\infty(t-x)k_B(t)dt$. The right tail $k_B(t)=e^{\lambda t}\Pp(G>t)$ is decreasing for $t\ge B$, since
+$g_V(t)=\int_t^\infty (u/V)g_V(u)\,du>(t/V)\Pp(G>t)$ and $t/V\ge\lambda$. For any nonnegative density $f$ on the positive half-line with mass $m$ and cap $M>0$, the first moment is at least $m^2/(2M)$: compare $f$ to $M{\bf 1}_{[0,m/M]}$ by integrating their difference times $s-m/M$. Applying this to $f(s)=k_B(x+s)$ shows $Q(x)^2\le2k_B(x)R(x)$. Consequently on the right tail
+\[
+ R+aQ+(a^2/2)k_B\ge\bigl(\sqrt R-a\sqrt{k_B/2}\bigr)^2\ge0 .
+\]
+On the compact middle interval $[b_0,B]$, take $m_0=\min R>0$, $M_Q=\sup|Q|$ and $M_k=\sup|k_B|$, these extrema restricted to the interval. They are finite (a supremum suffices at the jump). The explicit choice
+\[
+ a=\min\left\{1,\frac{m_0}{4(M_Q+1)},\sqrt{\frac{m_0}{2(M_k+1)}}\right\}>0
+\]
+gives middle convolution bracket at least $m_0/2$. Thus the law is feasible after normalization. Its unnormalized mass is $1/\lambda^2+a/\lambda+a^2/2$, and its unnormalized first moment is $2/\lambda^3+a/\lambda^2$, giving the asserted strict upper bound.
+
+Finally let $\eta\downarrow0$ at fixed $V$. Then $B\sim\sqrt{2V\eta}$ and $x=-b_0/\sqrt V\to\infty$. The Gaussian Mills lower bound $\Phi(-x)\ge\phi(x)x/(1+x^2)$ and Chernoff bound $\Phi(-x)\le e^{-x^2/2}$ give
+\[
+ Vg_V(b_0)\le\sqrt V\,\eta(x+1/x)=O(\eta\sqrt{\ln(1/\eta)})=o(B).
+\]
+Thus the second lower bound divided by $2V/B$ tends to one, while the upper is smaller than $2V/B$. This proves the sequential asymptotic.
+\end{proof}
+The theorem strictly improves the gamma law of mean $2V/B$ for every fixed error; it does not identify the exact fixed-error minimum. The small-error conclusion concerns the entropy coefficient after the block limit, not a claim of uniformity when error varies with $n$.
+
+\section{Discussion}
+The distinction between logarithmic rank and entanglement entropy is a concrete resource effect. For interior coefficients the exact catalyst needs a rank exponential in $\sqrt n$, while the amount of entanglement itself is of order $\sqrt n$. Near the optimal gain the exponent's coefficient diverges with a sharp inverse square-root law; the rare high-information levels can make the rank arbitrarily more expensive than its entropy. The normalized tilted sine law identifies the shape associated with minimal support in this limit.
+
+These are asymptotic statements at a fixed nonzero error and nonuniform pure source, with the small-error entropy asymptotic taken sequentially. In particular, our diagonal endpoint theorem does not specify a uniform rate at which $m_n-nH-B\sqrt n$ vanishes after division by $\sqrt n$, and the deterministic LOCC implementation is not assigned a circuit cost. The integer multiplicity lift supplies actual finite catalysts and exact inequalities for sufficiently large blocks, but its cutoffs are not optimized; practical finite-block resource estimates, rank costs within the exponentially small gap window excluded by Theorem~\ref{thm:coupled}, coupled vanishing-error regimes, mixed catalysts and mixed output are outside the present result. Explicit evaluation of the two variational curves away from the critical endpoint, including the optimal leading entropy constant, is another question.
+
+\paragraph{Formal checks.}
+Four accompanying Lean modules check twenty declarations, all with standard axioms only, under the strict compiler and native kernel checker. Their roles are:
+\begin{itemize}
+\item \texttt{CatalystMomentCosine}: six quotient-moment and cosine-test identities/sign bounds for Section~\ref{sec:lower};
+\item \texttt{CatalystLaplaceDerivative}: four first- and second-derivative identities for the scalar Laplace numerator and quotient (not a theorem of differentiation under the integral);
+\item \texttt{CatalystFiniteTail}: five finite tail, centered cosine and soft-threshold inequalities;
+\item \texttt{CatalystHockeyStick}: five finite deficit and scaled-threshold monotonicity identities/bounds for the lift.
+\end{itemize}
+The archive is \url{CatalystCost-source-and-checks.zip}. The normal-limit arguments, exact smoothed-kernel and saddle comparison, analytic convolution estimates, complete exact-return lift, variational passage and profile rigidity remain written proofs, not claimed as full Lean formalizations.
+
+\paragraph{Author contribution and assistance.}
+The author contributed to problem selection, critical interrogation of intermediate arguments and the direction of solution strategies. OpenAI ChatGPT assisted with mathematical development, computation, formal verification and drafting; Google Gemini assisted with mathematical critique and refinement. This is an unrefereed preprint.
+
+\begin{thebibliography}{99}
+\bibitem{streltsov} A. Streltsov, Entanglement catalysis beyond the asymptotic rate, arXiv:2610.13602 (2026).
+\bibitem{datta} N. Datta and F. Leditzky, Second-order asymptotics for source coding, dense coding, and pure-state entanglement conversions, IEEE Trans. Inf. Theory \textbf{61}, 582 (2015); corrections, \textbf{63}, 2625 (2017).
+\bibitem{khprl} W. Kumagai and M. Hayashi, Entanglement concentration is irreversible, Phys. Rev. Lett. \textbf{111}, 130407 (2013).
+\bibitem{khit} W. Kumagai and M. Hayashi, Second-order asymptotics of conversions of distributions and entangled states based on Rayleigh-normal probability distributions, IEEE Trans. Inf. Theory \textbf{63}, 1829--1857 (2017).
+\bibitem{vidal} G. Vidal, D. Jonathan and M. A. Nielsen, Approximate transformations and robust manipulation of bipartite pure-state entanglement, Phys. Rev. A \textbf{62}, 012304 (2000).
+\bibitem{nielsen} M. A. Nielsen, Conditions for a class of entanglement transformations, Phys. Rev. Lett. \textbf{83}, 436 (1999).
+\bibitem{jp} D. Jonathan and M. B. Plenio, Entanglement-assisted local manipulation of pure quantum states, Phys. Rev. Lett. \textbf{83}, 3566 (1999).
+\bibitem{klimesh} M. Klimesh, Inequalities that collectively completely characterize the catalytic majorization relation, arXiv:0709.3680 (2007).
+\bibitem{turgut} S. Turgut, Catalytic transformations for bipartite pure states, J. Phys. A: Math. Theor. \textbf{40}, 12185 (2007), arXiv:0707.0444.
+\bibitem{duan} R. Duan, Y. Feng, X. Li and M. Ying, Multiple-copy entanglement transformation and entanglement catalysis, Phys. Rev. A \textbf{71}, 042319 (2005).
+\bibitem{daftuar} S. Daftuar and M. Klimesh, Mathematical structure of entanglement catalysis, Phys. Rev. A \textbf{64}, 042314 (2001).
+\bibitem{sanders} Y. R. Sanders and G. Gour, Necessary conditions on entanglement catalysts, Phys. Rev. A \textbf{79}, 054302 (2009).
+\bibitem{grabowecky} M. Grabowecky and G. Gour, Bounds on entanglement catalysts, Phys. Rev. A \textbf{99}, 052348 (2019).
+\bibitem{guo} Y.-M. Guo et al., Necessary conditions on effective quantum entanglement catalysts, Quantum Inf. Process. \textbf{20}, 356 (2021).
+\bibitem{elkouss} D. Elkouss, A. G. Maity, A. Nema and S. Strelchuk, A finite sufficient set of conditions for catalytic majorization, Commun. Phys. \textbf{9}, 164 (2026), doi:\url{10.1038/s42005-026-02583-x}.
+\bibitem{catalysisreview} P. Lipka-Bartosik, H. Wilming and N. H. Y. Ng, Catalysis in quantum information theory, Rev. Mod. Phys. \textbf{96}, 025005 (2024).
+\bibitem{rubboli} R. Rubboli and M. Tomamichel, Fundamental limits on correlated catalytic state transformations, Phys. Rev. Lett. \textbf{129}, 120506 (2022).
+\bibitem{pereira} R. Pereira and S. Plosker, Dirichlet polynomials, majorization, and trumping, J. Phys. A: Math. Theor. \textbf{46}, 225302 (2013), arXiv:1310.5088v2.
+\bibitem{kepka} T. Kepka and M. Korbel\'{a}\v{r}, The lowest-degree polynomials with non-negative coefficients, arXiv:1210.6868v1 (2012).
+\bibitem{blanchi} L. Blanchi, Sharp error rates for approximate catalytic majorization, Hexagon Math 2612.03051v1 (2026), \url{https://hexagonmath.org/2612.03051v1}.
+\end{thebibliography}
+\end{document}
