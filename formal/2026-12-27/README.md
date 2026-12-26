@@ -43,25 +43,39 @@ The sequence is fixed before choosing $C$. No convergence assumption on the yiel
 
 3. **Finite witness.** In `OperationalReturn.lean` the incoming spectrum is $q\otimes r$, where $q$ is the padded iid law and $r$ is a finite probability vector. The prescribed leaf spectrum is $s\otimes r$ with the same catalyst. Intermediate nodes may act jointly on the system and catalyst within a laboratory. The pure-state error hypothesis is $\sqrt{1-|a|^2}\le\varepsilon$. The theorem `CatalystBridge.OperationalReturn.returns` derives the doubly stochastic witness and the aligned overlap required by `Returns`. The finite power test follows in `OperationalReturn.test`. Applying `exact_return_necessary` gives the two bounds above.
 
+## From the trace norm to the necessary bounds
+
+The error in [the catalyst model](../../CatalystCost.tex#L45-L52) is the half trace norm of the difference between the system output and the target. For unit vectors x and y put A = xx† − yy† and t² = 1 − |⟨x,y⟩|², with t ≥ 0. Then
+
+$$
+\tfrac12\operatorname{Tr}|A|=t .
+$$
+
+This is [John Watrous, *The Theory of Quantum Information*, equation (1.186)](https://cs.uwaterloo.ca/~watrous/TQI/TQI.pdf#page=42) with the factor of one half for distance. The Lean proof adapts the real-vector calculation in the author's [ShellMeasurement.lean](https://github.com/alirezmota-zo/non-gaussian-negativity-recovery/blob/f28620cab2316b23b8ca2b3b5bec44c7e545537f/formal/2026-12-27/ShellMeasurement.lean#L1-L102) to arbitrary finite complex vectors.
+
+* In `PureDistance.lean`, the identities A³ = t²A and Tr(A²) = 2t² give |A| = A²/t for t > 0 by uniqueness of the positive square root. At t = 0 the two projectors coincide. The theorem `CatalystTrace.distance_eq` covers both cases.
+* In `SchmidtVectors.lean`, the target has amplitude 1/√M at the M chosen diagonal slots. The output has amplitude matrix U diag(√s) Vᵀ. The proof normalizes both vectors and identifies their complex inner product with the overlap used above.
+* In `TraceReturn.lean`, the theorem `CatalystTrace.trace_iff` proves that testing the actual half trace norm in this finite protocol model is equivalent to the overlap test. The theorem `CatalystTrace.trace_necessary` derives the two eventual bounds from this distance test under the same source and error assumptions.
+
 ## Scope
 
-The tree takes the branch Schmidt decompositions and exact endpoint spectra as data. The prescribed product is encoded at the level of Schmidt probabilities. The proof leaves the identification of an arbitrary physical protocol with such a tree, the realization of final local basis corrections, and the pure-state trace-distance formula from the trace norm outside the formalization. It covers finite trees of arbitrary finite depth. It proves necessity only. It does not establish the converse conversion theorem, derive a doubly stochastic witness from scalar threshold inequalities, or cover infinite-round, mixed-catalyst or correlated-return models.
+The tree takes the branch Schmidt decompositions and exact endpoint spectra as data. The prescribed product is encoded at the level of Schmidt probabilities. The proof leaves the identification of an arbitrary physical protocol with such a tree and the realization of final local basis corrections outside the formalization. It covers finite trees of arbitrary finite depth. It proves necessity only. It does not establish the converse conversion theorem, derive a doubly stochastic witness from scalar threshold inequalities, or cover infinite-round, mixed-catalyst or correlated-return models.
 
 The minimum-rank conclusions still assume `KernelInputs`, including tilted tests, the spike approximation and the integer lifting budget for an abstract feasibility predicate. The bounded-deficit rank estimate requires strict lower limit above $D_{\rm crit}$. The kernel estimates, operational construction and limiting profile remain separate.
 
 ## Reproduction
 
-Use Lean 4.34.1 with Mathlib at `d13f23b723b8a846827a245b89c10fc7d3f11612`. Run the following commands from this directory with the pinned Mathlib build including `Mathlib.Analysis.Convex.SpecificFunctions.Pow`, `Mathlib.Analysis.Convex.Jensen`, `Mathlib.Analysis.Complex.Basic` and `Mathlib.Data.Fin.Tuple.Sort` and its dependencies on `LEAN_PATH`. Each command must succeed. The added modules contain 87 axiom queries. The permitted dependencies are `propext`, `Classical.choice` and `Quot.sound`.
+Use Lean 4.34.1 with Mathlib at `d13f23b723b8a846827a245b89c10fc7d3f11612`. Run the following commands from this directory with the pinned Mathlib build including `Mathlib.Analysis.Convex.SpecificFunctions.Pow`, `Mathlib.Analysis.Convex.Jensen`, `Mathlib.Analysis.Complex.Basic`, `Mathlib.Data.Fin.Tuple.Sort` and `Mathlib.Analysis.Matrix.Order` and its dependencies on `LEAN_PATH`. Each command must succeed. The added modules contain 101 axiom queries. The permitted dependencies are `propext`, `Classical.choice` and `Quot.sound`.
 
 ```sh
 set -eu
 export LEAN_PATH=".:$LEAN_PATH"
-for m in CatalystBridge FiniteSource Info PowerGap PowerTests ExactReturn LocalMeasurements SchmidtOverlap OperationalReturn
+for m in CatalystBridge FiniteSource Info PowerGap PowerTests ExactReturn LocalMeasurements SchmidtOverlap OperationalReturn PureDistance SchmidtVectors TraceReturn
 do
   lean -j1 -DautoImplicit=false -DwarningAsError=true -o "$m.olean" "$m.lean"
   leanchecker -v "$m"
 done
-leanchecker --fresh -v OperationalReturn
+leanchecker --fresh -v TraceReturn
 ```
 
 The author contributed to problem selection, critical interrogation of intermediate arguments, and the direction of solution strategies.
