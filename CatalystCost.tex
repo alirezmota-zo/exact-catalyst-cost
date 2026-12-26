@@ -2,6 +2,9 @@
 \usepackage[a4paper,margin=27mm]{geometry}
 \usepackage{lmodern,amsmath,amssymb,amsthm}
 \usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={The resource cost of exact entanglement catalysis at second order},
+  pdfauthor={Ali Reza Motavalli},pdfsubject={Exact product return in fixed-error pure-state concentration},
+  pdfkeywords={entanglement catalysis, Schmidt rank, majorization, second-order asymptotics}}
 \setlength{\emergencystretch}{2em}
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}[theorem]{Lemma}
@@ -12,16 +15,18 @@
 \newcommand{\rank}{\operatorname{rank}}
 \newcommand{\supp}{\operatorname{supp}}
 \title{The resource cost of exact entanglement catalysis\texorpdfstring{\\}{ }at second order}
-\author{Ali Reza Motavalli\thanks{Independent researcher.}}
-\date{}
+\author{Ali Reza Motavalli\\[3pt]{\small Independent researcher}}
+\date{\small\textit{For Zohre}\\[4pt]{\footnotesize Revised 26 December 2026}}
 \begin{document}
 \maketitle
 \begin{abstract}
-Exact-return pure entanglement catalysts turn the second-order loss in pure-state concentration into a gain. We determine the associated resource scaling: at every fixed coefficient strictly between the unassisted and catalytic optima, entropy and logarithmic Schmidt rank are both of order $\sqrt n$. At the optimal catalytic coefficient, entropy remains of order $\sqrt n$ while logarithmic rank requires a divergent overhead, which can diverge arbitrarily slowly. Writing $V$ for the source varentropy and $B$ for the optimal coefficient, the minimum asymptotic logarithmic-rank coefficient at $b<B$ is asymptotic to $\pi V/\sqrt{B^2-b^2}$. An exact finite-source saddle gap yields the sharp finite-block rank law even at exponentially fine separation from the impossibility boundary; bounded absolute deficits give a sharp $n^{3/4}$ rank exponent. We identify the unique minimal-support exponentially tilted sine profile. Exact Gaussian convolution variational formulas determine both resource curves, including their sharp onset constants and a sharp sequential small-error entropy law. At bounded absolute deficit, a separate all-order majorization argument determines the optimal integer yield's third-order location as $nH+B\sqrt n-D_{\rm crit}$ up to rounding, where $D_{\rm crit}$ is explicit in the source's third central information moment and the error tolerance. All constructions use finite catalysts returned exactly, without correlations or probabilistic success.
+In pure-state concentration with fixed trace-distance error $\varepsilon$, write $\eta=\varepsilon^2$. Streltsov showed that exact pure catalysts improve the second-order coefficient for $0<\eta<1$ and reverse its sign for $0<\eta<1/2$. For a nonuniform source we quantify the cost of exact product return. At a fixed coefficient strictly between the two optima, minimum entropy and logarithmic Schmidt rank both scale as $\sqrt n$. At the catalytic optimum $B$, entropy can still be of order $\sqrt n$, whereas the ratio of logarithmic rank to $\sqrt n$ must diverge, arbitrarily slowly if desired.
+
+For entropy $H$ and varentropy $V$, taking $n\to\infty$ first at fixed $b$ gives a minimum logarithmic-rank coefficient $C(b)\sim\pi V/\sqrt{B^2-b^2}$ as $b\uparrow B$. For prescribed integer yields $m_n$ with bounded deficit $D_n=nH+B\sqrt n-m_n$ and $\liminf D_n>D_{\rm crit}$, the minimum $\log_2$ Schmidt rank is $\Theta(n^{3/4})$. The shift $D_{\rm crit}$ depends on the third central information moment and the error. For $(m_n-nH)/\sqrt n\to B$, the finer rank asymptotic requires a positive saddle gap $\Gamma_n$ eventually and $\Gamma_n\exp[(BH/8V)\sqrt n]\to\infty$. We obtain variational formulas, a limiting tilted sine profile, onset constants, a sequential small-error entropy law and integer yield bounds up to rounding.
 \end{abstract}
 
 \section{Model and results}
-The catalytic second-order concentration theorem of Streltsov~\cite{streltsov} shows that exact pure catalysts can improve the $\sqrt n$ correction to the entanglement concentration rate while leaving its first-order rate unchanged. Its concluding open question asks for bounds on the rank and entanglement of the catalyst. The distinction between the two turns out to be essential.
+The catalytic second-order concentration theorem of Streltsov~\cite[Theorem~1 and Eqs.~(8)--(11)]{streltsov} shows that exact pure catalysts can improve the $\sqrt n$ correction to the entanglement concentration rate while leaving its first-order rate unchanged. Its concluding open question asks for bounds on the rank and entanglement of the catalyst. The distinction between the two turns out to be essential.
 
 Let $p=(p_i)_{i=1}^D$ be a nonuniform probability vector with strictly positive entries. A pure source with zero Schmidt coefficients can be restricted to its Schmidt support. Throughout, $\log_2$ denotes the binary logarithm. Define
 \[
@@ -33,7 +38,9 @@ For fixed $0<\varepsilon<1$, put $\eta=\varepsilon^2$ and
  b_0=\sqrt V\,\Phi^{-1}(\eta),\qquad
  B=\sqrt{2V\ln\frac{1}{1-\eta}},
 \]
-where $\Phi$ is the standard normal distribution function and $\ln$ the natural logarithm. These are the unassisted and optimal catalytic second-order coefficients in~\cite{streltsov,datta,vidal,khprl,khit}. In particular $B>b_0$ for all $\eta\in(0,1)$: the strict Gaussian Chernoff bound gives $\Pp(G>B)<\exp(-B^2/(2V))=1-\eta$ for $G\sim N(0,V)$.
+where $\Phi$ is the standard normal distribution function and $\ln$ the natural logarithm. These are the unassisted and optimal catalytic second-order coefficients in~\cite{streltsov,datta,khprl,khit,vidal}. For $G\sim N(0,V)$ the strict Chernoff bound $\Pp(G>B)<\exp(-B^2/(2V))=1-\eta$ gives $B>b_0$.
+
+Since $\Phi$ is strictly increasing with $\Phi(0)=1/2$, the unassisted coefficient $b_0$ is negative for $\eta<1/2$, zero at $\eta=1/2$, and positive for $\eta>1/2$. The catalytic coefficient $B$ is positive throughout.
 
 We work in the same pure-state model as~\cite{streltsov}. A protocol has finite probability vectors $r_n,s_n$ satisfying
 \begin{equation}
@@ -93,7 +100,7 @@ In particular, if $D_n=o(\sqrt n)$, $\Delta_n=D_n-D_{\rm crit}>0$ eventually and
 \]
 Both lower bounds hold for arbitrary pure outputs satisfying fidelity; the upper constructs an exact deterministic conversion for every sufficiently large $n$.
 \end{theorem}
-For $b_n\to B$ from below with $(B-b_n)\sqrt n\to\infty$, the latter law is equivalently $\log_2 R_n^*\sim\pi V\sqrt n/\sqrt{B^2-b_n^2}$. For bounded absolute deficits separated above $D_{\rm crit}$ it is of order $n^{3/4}$ with the displayed coefficient. The exact saddle formula also covers much smaller positive gaps, subject to its exponential separation, without a polynomial-gap restriction.
+For $b_n\to B$ from below with $(B-b_n)\sqrt n\to\infty$, the latter law is equivalently $\log_2 R_n^*\sim\pi V\sqrt n/\sqrt{B^2-b_n^2}$. In particular, $D_n=O(1)$ and $\liminf D_n>D_{\rm crit}$ give $\log_2 R_n^*=\Theta(n^{3/4})$. Boundedness or positivity of $D_n$ alone gives no such separation. The exact saddle formula also covers much smaller positive gaps, subject to its exponential separation, without a polynomial-gap restriction.
 
 \begin{theorem}[Third-order yield location]
 \label{thm:thirdorder}
@@ -121,8 +128,8 @@ Both minima exist on their stated domains and equal the infima obtained by using
 
 The factor $\pi$ has a geometric origin: after exponential tilting and rescaling, the limiting positivity constraint is $\nu+\nu''\ge0$ in the sense of distributions, whose minimal supporting interval has length $\pi$. Section~\ref{sec:rigidity} makes the resulting sine profile precise.
 
-\paragraph{Relation to previous work.}
-Jonathan and Plenio~\cite{jp} introduced exact entanglement catalysis. The catalytic majorization theorems of Klimesh and Turgut~\cite{klimesh,turgut} characterize existence using a continuum of inequalities; Turgut's proof also gives a positive-polynomial multiplier construction, the precursor of the construction below. Duan et al.~\cite{duan} construct catalysts from multicopy transformations. Daftuar and Klimesh~\cite{daftuar} show that no universal finite catalyst dimension suffices in general. Finite-dimensional lower bounds and restrictions on catalyst spectra were studied in~\cite{sanders,grabowecky,guo}. Elkouss et al.~\cite{elkouss} supply finite sufficient inequalities for existence, but explicitly do not bound catalyst dimension by their conditions. Streltsov~\cite{streltsov} determines $B$ using catalytic majorization, without quantifying catalyst resources. The positive-multiplier perspective on trumping also appears in Pereira and Plosker~\cite[Observation~3.2]{pereira}, through generalized Dirichlet polynomials and complete monotonicity. A classical discrete analogue of the half-wave constant is the minimum degree $\lceil\pi/\phi\rceil$ of a nonzero polynomial with nonnegative coefficients divisible by a real quadratic with conjugate roots of arguments $\pm\phi$; see Kepka and Korbel\'{a}\v{r}~\cite[Theorem~2.2]{kepka}, reporting earlier work. Related convolution and polynomial multipliers occur in Blanchi's study of approximate catalytic majorization~\cite{blanchi}, which addresses a different return-error problem for fixed distributions. Here the new bounds concern exact product return in a growing-block concentration problem, including the sharp near-critical rank coefficient and the separation between rank and entropy. Our use of the classical majorization, positive-polynomial and CLT machinery does not assert novelty of those tools.
+\paragraph{Related work.}
+Jonathan and Plenio~\cite{jp} give an example of exact entanglement catalysis. The catalytic majorization theorems of Klimesh and Turgut~\cite{klimesh,turgut} characterize existence using a continuum of inequalities. Turgut's proof uses a positive-polynomial multiplier construction related to the one below. Duan et al.~\cite{duan} construct catalysts from multicopy transformations. Daftuar and Klimesh~\cite{daftuar} show that no universal finite catalyst dimension suffices in general. Finite-dimensional lower bounds and restrictions on catalyst spectra were studied in~\cite{sanders,grabowecky,guo}. Elkouss et al.~\cite{elkouss} supply finite sufficient inequalities for existence, but explicitly do not bound catalyst dimension by their conditions. Streltsov~\cite{streltsov} determines $B$ using catalytic majorization, without quantifying catalyst resources. The positive-multiplier perspective on trumping also appears in Pereira and Plosker~\cite[Observation~3.2]{pereira}, through generalized Dirichlet polynomials and complete monotonicity for equal-length vectors with entries greater than one. A classical discrete analogue of the half-wave constant is the minimum degree $\lceil\pi/\phi\rceil$ of a nonzero polynomial with nonnegative coefficients divisible by a real quadratic with conjugate roots of arguments $\pm\phi$; see Kepka and Korbel\'{a}\v{r}~\cite[Theorem~2.2]{kepka} and the references there. Related convolution and polynomial multipliers occur in Blanchi's study of approximate catalytic majorization~\cite{blanchi}, which addresses a different return-error problem for fixed distributions. Here the block size grows, the error concerns the pure output, and the pure catalyst is returned exactly in product. We quantify its rank and entropy in that setting.
 
 \section{Threshold characterization and lower bound}
 For a probability vector $x$, define
@@ -136,7 +143,7 @@ The standard threshold characterization of majorization yields $x\prec y$ if and
  \label{eq:entropy}
 \end{equation}
 
-We first derive a restriction on arbitrary outputs, not merely those in our construction.
+The following restriction applies to arbitrary outputs.
 \begin{lemma}[Heavy output mass]
 \label{lem:heavy}
 For every fixed $\delta>0$ and every $s_n$ in \eqref{eq:model},
@@ -315,7 +322,7 @@ For target $b$ near $B$ choose $c=b+(B-b)^2$, so $b<c<B$ and $(B-c)/(B-b)\to1$. 
 \]
 we obtain $\limsup_{b\uparrow B}\omega_b^0 C(b)\le\pi/\sqrt\alpha$. Let $\alpha\uparrow1$.
 
-This construction also gives the endpoint achievability of Theorem~\ref{thm:main}. Choose $b_j\uparrow B$ with bounded entropy coefficient as just proved. For each fixed $j$, rank coefficient is finite and majorization holds for sufficiently large $n$. Choose increasing cutoffs $n_j$ so that the $j$-th construction has bounded entropy ratio (with one fixed additional unit of slack) and logarithmic rank ratio at most $h(n)$ for all $n\ge n_j$. On $n_j\le n<n_{j+1}$ use construction $j$. This diagonal sequence has coefficient tending to $B$, exact return, and the stated entropy and rank bounds. The entropy lower bound from Section~2 then gives the claimed order at $B$.
+This construction also gives the endpoint achievability of Theorem~\ref{thm:main}. Choose $b_j\uparrow B$ with bounded entropy coefficient as just proved. For each fixed $j$, rank coefficient is finite and majorization holds for sufficiently large $n$. Choose increasing cutoffs $n_j$ so that the $j$-th construction satisfies $|(m_n-nH)/\sqrt n-b_j|\le 1/j$ and has bounded entropy ratio (with one fixed additional unit of slack) and logarithmic rank ratio at most $h(n)$ for all $n\ge n_j$. On $n_j\le n<n_{j+1}$ use construction $j$. This diagonal sequence has coefficient tending to $B$, exact return, and the stated entropy and rank bounds. The entropy lower bound from Section~2 then gives the claimed order at $B$.
 
 \section{Sharp lower constant from differential positivity}
 \label{sec:lower}
@@ -374,7 +381,7 @@ This is a rigidity result about compact Gaussian-limit laws, with the two limits
 We prove Theorem~\ref{thm:coupled} using exact finite-source and finite-output kernels at a saddle point instead of a Gaussian approximation with a residual cdf error. Write $\widehat\lambda_n$ for the scalar comparator's minimizing parameter. It is unique and interior eventually and tends to $\lambda_*$: the comparator derivative tends uniformly to $Vs-B$ and its second derivative to $V>0$ on the fixed positive interval. In particular $\Gamma_n\to0$. Under the theorem's positive-gap assumption set $\bar d_n=1-e^{-\Gamma_n}$ and $\omega_0=\sqrt{2\bar d_n/V}$. We show $\omega_0\log_2R_n^*/\sqrt n\to\pi$.
 
 \subsection{Exact smoothed kernels}
-For any output, not necessarily the spike vector, write $X_n=(I_{p^{\otimes n}}-nH)/\sqrt n$ and $Y_n=(I_{s_n}-nH)/\sqrt n$, each sampled with its Schmidt probabilities (zero entries ignored). Let $W_n$ be independent exponential of rate $a_n=\sqrt n\ln2$ and $Z_n=I_{r_n}/\sqrt n$. The threshold deficit at $T=nH+x\sqrt n$ equals the survival probability of $X_n+Z_n+W_n$ for the source, and of $Y_n+Z_n+W_n$ for the target, by the exact identity
+For any output, not necessarily the spike vector, write $X_n=(I_{p^{\otimes n}}-nH)/\sqrt n$ and $Y_n=(I_{s_n}-nH)/\sqrt n$, each sampled with its Schmidt probabilities (zero entries ignored). Let $W_n$ be independent exponential of rate $a_n=\sqrt n\ln2$ and, in this section only, let $Z_n=I_{r_n}/\sqrt n$. The threshold deficit at $T=nH+x\sqrt n$ equals the survival probability of $X_n+Z_n+W_n$ for the source, and of $Y_n+Z_n+W_n$ for the target, by the exact identity
 \[
  \min\{1,e^{a_n(u-x)}\}=\Pp(u+W_n>x).
 \]
@@ -397,7 +404,7 @@ For any feasible pure output and $0<s<a_n$, the concave power-sum inequality wit
  c=1-\eta,\quad b_n=(m_n-nH)/\sqrt n,
  \label{eq:jensenlower}
 \end{equation}
-for $\alpha>1/2$. Uniformly in a fixed compact real neighborhood of $\lambda_*$, including first two derivatives, the bounded-iid log moment expansion gives
+for $\alpha>1/2$. This holds throughout the comparator interval for large $n$, since $3\lambda_*/2<a_n/2$ eventually. Uniformly in a fixed compact real neighborhood of $\lambda_*$, including first two derivatives, the bounded-iid log moment expansion gives
 \[
  \ln M_X(s)=Vs^2/2+\kappa_3s^3/(6\sqrt n)+O(1/n).
 \]
@@ -490,12 +497,29 @@ Its difference from the unshifted sum is $O(L(1+\sqrt n)\max_j|y'_j-y_j|)=O(Ln^{
 
 Finally $\sum R_j\le P_n2^{\sqrt nL}+\lceil L/h\rceil$, so $\log_2R_n\le\sqrt n L+O(\log n+\log(1/d_n))$. This overhead is $o(\sqrt n L)$ regardless of the speed of $d_n\downarrow0$. Since $d_n/\bar d_n\to1$, letting $\alpha\uparrow1$ yields the sharp normalized upper limit $\pi$, complementing the lower.
 
-For the corollary expressed in absolute deficit, the exact comparator minimizer obeys $\widehat\lambda_n-\lambda_*=O((|D_n|+1)/\sqrt n)$ when $D_n=o(\sqrt n)$, by the derivative expansion and limiting positive second derivative. Consequently
+\subsection{From the saddle gap to the absolute deficit}
+Let $D_n=o(\sqrt n)$ and write $J_n(s)$ for the expression minimized in Theorem~\ref{thm:coupled}. Substitution of $b_n=B-D_n/\sqrt n$ in the log moment expansion gives, uniformly on the comparator interval and through two derivatives,
 \[
- \Gamma_n=\frac{\lambda_*(D_n-D_{\rm crit})}{\sqrt n}
- +O\bigl((D_n^2+1)/n\bigr).
+ J_n(s)=\frac V2(s-\lambda_*)^2+
+ \frac{s(D_n+\log_2 c)+\kappa_3s^3/6}{\sqrt n}+O(n^{-1}).
 \]
-If $\Delta_n>0$ and $\Delta_n\sqrt n\to\infty$ the error is $o(\Delta_n/\sqrt n)$: for bounded $\Delta_n$ this follows from the separation assumption, and for unbounded $\Delta_n$ from $\Delta_n=o(\sqrt n)$. Thus the exact-gap theorem gives precisely the stated absolute-deficit rank law. No conclusion is claimed for gaps comparable to or below the exponential separation scale of the exact comparator.
+Indeed $V\lambda_*=B$ and $V\lambda_*^2/2=-\ln c$. Since $J_n''\to V>0$ uniformly and $J_n'(\lambda_*)=O((1+|D_n|)/\sqrt n)$, the interior minimizer satisfies $\widehat\lambda_n-\lambda_*=O((1+|D_n|)/\sqrt n)$. Taylor expansion about the minimizer, where the derivative vanishes, therefore gives
+\[
+ \Gamma_n=J_n(\lambda_*)+O((1+D_n^2)/n)
+ =\frac{\lambda_*\Delta_n}{\sqrt n}+O((1+D_n^2)/n),
+ \qquad \Delta_n=D_n-D_{\rm crit}.
+\]
+If $\Delta_n>0$ eventually and $\Delta_n\sqrt n\to\infty$, then
+\[
+ \frac{1+D_n^2}{\Delta_n\sqrt n}
+ \le\frac{1+2D_{\rm crit}^2}{\Delta_n\sqrt n}
+      +\frac{2\Delta_n}{\sqrt n}\longrightarrow0 .
+\]
+This bound covers oscillating deficits as well. Thus $\Gamma_n\sim\lambda_*\Delta_n/\sqrt n>0$ eventually and $n\Gamma_n\to\infty$, which implies the required exponential separation. Substituting into the rank formula gives
+\[
+ \log_2 R_n^*\sim\frac{\pi V n^{3/4}}{\sqrt{2B\Delta_n}}.
+\]
+For $D_n=O(1)$ with $\liminf D_n>D_{\rm crit}$, fixed constants $0<\delta\le U<\infty$ satisfy $\delta\le\Delta_n\le U$ eventually. The preceding estimate then bounds $\log_2 R_n^*/n^{3/4}$ above and below by positive constants. If the gap fails the exponential separation hypothesis, Theorem~\ref{thm:coupled} supplies no sharp rank asymptotic.
 
 \section{Sharp third-order location of the catalytic yield}
 \label{sec:thirdorder}
@@ -539,7 +563,7 @@ This covers all concave orders, uniformly for sufficiently large $n$.
 
 For $\alpha>1$ put $t=\alpha-1>0$. On $0<t\le T/n$, the source log is $n\psi(-t)\le-n\mu t+O(nt^2)$, and the target log is at least $-t(\eta A_0+cB_n')$ by Jensen. The difference $n\mu-\eta A_0-cB_n'=\eta n\mu+O(\sqrt n)$ gives strict source log smaller than target there. For $t\ge T/n$, the source power sum is at most $e^{-n\mu_{\min}t}$, whereas the target is at least $e^{-(1+t)A_0}$. Choose $T>2A_0/\mu_{\min}$ as well, so $(n\mu_{\min}-A_0)t>A_0$ for large $n$. This proves the strict convex-order inequality for every $\alpha>1$, including unbounded orders. At $\alpha=1$ the source entropy in natural units is $n\mu$, and the target has entropy $\eta A_0+cB_n'=cn\mu+O(\sqrt n)$, strictly smaller.
 
-The strict all-order catalytic majorization criterion of Klimesh (Theorem 2 of~\cite{klimesh}, independently characterized in~\cite{turgut}) applies to these same-length nonpermuted vectors, of which only the target contains zeros. In its notation the foregoing inequalities are precisely $f_r(p^{\otimes n})<f_r(s)$ for every real $r>0$, with the entropy inequality at $r=1$. For $r\le0$ the target's padded zeros give $f_r(s)=+\infty$ and the full-support source is finite, as in the theorem's convention. Hence a finite catalyst exists; Nielsen gives deterministic exact return. No catalyst size follows from this all-order argument; Section~\ref{sec:coupled} establishes that size under its quantitative separation hypothesis. The rounded yield sandwich follows by choosing the lower integer target in Theorem~\ref{thm:thirdorder} and applying the arbitrary-output necessity for the upper integer bound. We do not decide equality within a vanishing deficit slack.
+The strict all-order catalytic majorization criterion of Klimesh (Theorem 2 of~\cite{klimesh}, also formulated in~\cite[Theorem~1 of the preprint]{turgut}) applies to these same-length nonpermuted vectors, of which only the target contains zeros. In its notation the foregoing inequalities are precisely $f_r(p^{\otimes n})<f_r(s)$ for every real $r>0$, with the entropy inequality at $r=1$. For $r\le0$ the target's padded zeros give $f_r(s)=+\infty$ and the full-support source is finite, as in the theorem's convention. Hence a finite catalyst exists; Nielsen gives deterministic exact return. No catalyst size follows from this all-order argument; Section~\ref{sec:coupled} establishes that size under its quantitative separation hypothesis. The rounded yield sandwich follows by choosing the lower integer target in Theorem~\ref{thm:thirdorder} and applying the arbitrary-output necessity for the upper integer bound. We do not decide equality within a vanishing deficit slack.
 
 \section{Exact resource-curve characterizations}
 \label{sec:variational}
@@ -559,7 +583,7 @@ follows from $x-c>x+t-b$ and feasibility at $x+t$. Its last bound has positive i
 
 If $\mu$ is supported on $[0,L]$, quantize upward within $[0,L]$ (including $L$ as the last partition endpoint), to a finite law of $Y_h$ with $Y\le Y_h\le Y+h$ and $h<b-c$. Then $\Pp(G+Y_h>x)\ge S(x)$ and $\Pp(Y_h>x-c)\le\Pp(Y>x-(c+h))$. The quantized law consequently has $K_c$ convolution at least $K_{c+h}*\mu$, which enjoys the same strict compact margin by \eqref{eq:slack}. No continuity of the law of $Y$ is needed. Now choose coefficients $b'_j<c_j<b$ with $b'_j\uparrow b$, and apply Lemma~\ref{lem:lift} to these finite laws, all in the same $[0,L]$. By diagonalizing sufficiently large block cutoffs, the target coefficient tends to $b$ and the logarithmic rank coefficient has limsup at most $L$. This proves the first variational equality, including attainment in the asymptotic sequence sense and the equivalence with liminf.
 
-\paragraph{Finite-mean feasibility.}
+\paragraph{Finite-mean feasibility.} We return to the convention $Z_n=I_{r_n}$ of Section~2.
 For any sequence whose entropy coefficient is bounded along a subsequence, the laws of $Z_n/\sqrt n$ are tight by Markov's inequality. A further weak limit $\mu$ on $[0,\infty)$ has mean at most the subsequential liminf entropy coefficient, by lower semicontinuity of the nonnegative first moment. The soft-threshold CLT and heavy-output argument of Lemma~\ref{lem:necessary} still applies: it uses weak convergence and the continuous Gaussian sum, not compact support. Hence $K_b*\mu\ge0$ almost everywhere. Conversely, finite-mean feasibility is nonempty for $b<B$ by compact strict convolution, and at $B$ by weak limits of the near-critical sine laws from Section~\ref{sec:sine} (their first moments are uniformly bounded). The minimal mean of such laws is attained: take a minimizing sequence, use Markov tightness, pass the convolution inequalities at thresholds avoiding limit atoms as above, and use lower semicontinuity of the first moment.
 
 It remains to show finite-mean feasibility sufficient for the claimed entropy coefficient. Fix a feasible law $\mu$ at $b\le B$ with finite first moment. Choose $c<b$ and a finite compact strict convolution probability $\xi_c$ from Lemma~\ref{lem:compact}. Let $\mu_{\le L}$ be the restriction of $\mu$ to $[0,L]$, with missing mass $t_L=\mu((L,\infty))$. Choose a constant $D_0>0$ so that $K_c(t)\ge\eta/2$ for $t\le B-D_0$, possible by its left limit $\eta$. Denote by $\tau_a\xi$ translation of a probability by $a$. Form the unnormalized compact law
@@ -673,38 +697,41 @@ The distinction between logarithmic rank and entanglement entropy is a concrete 
 These are asymptotic statements at a fixed nonzero error and nonuniform pure source, with the small-error entropy asymptotic taken sequentially. In particular, our diagonal endpoint theorem does not specify a uniform rate at which $m_n-nH-B\sqrt n$ vanishes after division by $\sqrt n$, and the deterministic LOCC implementation is not assigned a circuit cost. The integer multiplicity lift supplies actual finite catalysts and exact inequalities for sufficiently large blocks, but its cutoffs are not optimized; practical finite-block resource estimates, rank costs within the exponentially small gap window excluded by Theorem~\ref{thm:coupled}, coupled vanishing-error regimes, mixed catalysts and mixed output are outside the present result. Explicit evaluation of the two variational curves away from the critical endpoint, including the optimal leading entropy constant, is another question.
 
 \paragraph{Formal checks.}
-Four accompanying Lean modules check twenty declarations, all with standard axioms only, under the strict compiler and native kernel checker. Their roles are:
+For the original four Lean modules, the archived strict compiler and kernel replay logs cover twenty declarations using only standard axioms.
 \begin{itemize}
 \item \texttt{CatalystMomentCosine}: six quotient-moment and cosine-test identities/sign bounds for Section~\ref{sec:lower};
 \item \texttt{CatalystLaplaceDerivative}: four first- and second-derivative identities for the scalar Laplace numerator and quotient (not a theorem of differentiation under the integral);
 \item \texttt{CatalystFiniteTail}: five finite tail, centered cosine and soft-threshold inequalities;
 \item \texttt{CatalystHockeyStick}: five finite deficit and scaled-threshold monotonicity identities/bounds for the lift.
 \end{itemize}
-The archive is \url{CatalystCost-source-and-checks.zip}. The normal-limit arguments, exact smoothed-kernel and saddle comparison, analytic convolution estimates, complete exact-return lift, variational passage and profile rigidity remain written proofs, not claimed as full Lean formalizations.
+For this revision the separate module \texttt{CatalystScope} checks conditional order and algebra steps in the sign and deficit arguments. It takes the distributional and asymptotic estimates as hypotheses. For the precise statements and replay instructions see \texttt{CatalystCost-source-and-checks.zip}. The normal-limit arguments, exact smoothed-kernel and saddle comparison, analytic convolution estimates, complete exact-return lift, variational passage and profile rigidity remain written proofs, not claimed as full Lean formalizations.
 
-\paragraph{Author contribution and assistance.}
-The author contributed to problem selection, critical interrogation of intermediate arguments and the direction of solution strategies. OpenAI ChatGPT assisted with mathematical development, computation, formal verification and drafting; Google Gemini assisted with mathematical critique and refinement. This is an unrefereed preprint.
+\paragraph{Author contribution.}
+The author contributed to problem selection, critical interrogation of intermediate arguments, and the direction of solution strategies.
+
+\paragraph{AI assistance.}
+For the original preprint, OpenAI ChatGPT assisted with mathematical development, computation, formal verification and drafting. Google Gemini assisted with mathematical critique and refinement of that version. OpenAI Codex assisted with the present revision and its supplementary checks. This is an unrefereed preprint.
 
 \begin{thebibliography}{99}
-\bibitem{streltsov} A. Streltsov, Entanglement catalysis beyond the asymptotic rate, arXiv:2610.13602 (2026).
+\bibitem{streltsov} A. Streltsov, Entanglement catalysis beyond the asymptotic rate, \href{https://arxiv.org/abs/2610.13602}{arXiv:2610.13602} (2026).
 \bibitem{datta} N. Datta and F. Leditzky, Second-order asymptotics for source coding, dense coding, and pure-state entanglement conversions, IEEE Trans. Inf. Theory \textbf{61}, 582 (2015); corrections, \textbf{63}, 2625 (2017).
 \bibitem{khprl} W. Kumagai and M. Hayashi, Entanglement concentration is irreversible, Phys. Rev. Lett. \textbf{111}, 130407 (2013).
 \bibitem{khit} W. Kumagai and M. Hayashi, Second-order asymptotics of conversions of distributions and entangled states based on Rayleigh-normal probability distributions, IEEE Trans. Inf. Theory \textbf{63}, 1829--1857 (2017).
 \bibitem{vidal} G. Vidal, D. Jonathan and M. A. Nielsen, Approximate transformations and robust manipulation of bipartite pure-state entanglement, Phys. Rev. A \textbf{62}, 012304 (2000).
 \bibitem{nielsen} M. A. Nielsen, Conditions for a class of entanglement transformations, Phys. Rev. Lett. \textbf{83}, 436 (1999).
 \bibitem{jp} D. Jonathan and M. B. Plenio, Entanglement-assisted local manipulation of pure quantum states, Phys. Rev. Lett. \textbf{83}, 3566 (1999).
-\bibitem{klimesh} M. Klimesh, Inequalities that collectively completely characterize the catalytic majorization relation, arXiv:0709.3680 (2007).
-\bibitem{turgut} S. Turgut, Catalytic transformations for bipartite pure states, J. Phys. A: Math. Theor. \textbf{40}, 12185 (2007), arXiv:0707.0444.
+\bibitem{klimesh} M. Klimesh, Inequalities that collectively completely characterize the catalytic majorization relation, \href{https://arxiv.org/abs/0709.3680}{arXiv:0709.3680} (2007).
+\bibitem{turgut} S. Turgut, Catalytic transformations for bipartite pure states, J. Phys. A: Math. Theor. \textbf{40}, 12185 (2007), \href{https://doi.org/10.1088/1751-8113/40/40/012}{doi:10.1088/1751-8113/40/40/012}. See also S. Turgut, Necessary and sufficient conditions for the trumping relation, \href{https://arxiv.org/abs/0707.0444}{arXiv:0707.0444}.
 \bibitem{duan} R. Duan, Y. Feng, X. Li and M. Ying, Multiple-copy entanglement transformation and entanglement catalysis, Phys. Rev. A \textbf{71}, 042319 (2005).
 \bibitem{daftuar} S. Daftuar and M. Klimesh, Mathematical structure of entanglement catalysis, Phys. Rev. A \textbf{64}, 042314 (2001).
 \bibitem{sanders} Y. R. Sanders and G. Gour, Necessary conditions on entanglement catalysts, Phys. Rev. A \textbf{79}, 054302 (2009).
 \bibitem{grabowecky} M. Grabowecky and G. Gour, Bounds on entanglement catalysts, Phys. Rev. A \textbf{99}, 052348 (2019).
 \bibitem{guo} Y.-M. Guo et al., Necessary conditions on effective quantum entanglement catalysts, Quantum Inf. Process. \textbf{20}, 356 (2021).
-\bibitem{elkouss} D. Elkouss, A. G. Maity, A. Nema and S. Strelchuk, A finite sufficient set of conditions for catalytic majorization, Commun. Phys. \textbf{9}, 164 (2026), doi:\url{10.1038/s42005-026-02583-x}.
+\bibitem{elkouss} D. Elkouss, A. G. Maity, A. Nema and S. Strelchuk, A finite sufficient set of conditions for catalytic majorization, Commun. Phys. \textbf{9}, 164 (2026), \href{https://doi.org/10.1038/s42005-026-02583-x}{doi:10.1038/s42005-026-02583-x}.
 \bibitem{catalysisreview} P. Lipka-Bartosik, H. Wilming and N. H. Y. Ng, Catalysis in quantum information theory, Rev. Mod. Phys. \textbf{96}, 025005 (2024).
 \bibitem{rubboli} R. Rubboli and M. Tomamichel, Fundamental limits on correlated catalytic state transformations, Phys. Rev. Lett. \textbf{129}, 120506 (2022).
-\bibitem{pereira} R. Pereira and S. Plosker, Dirichlet polynomials, majorization, and trumping, J. Phys. A: Math. Theor. \textbf{46}, 225302 (2013), arXiv:1310.5088v2.
-\bibitem{kepka} T. Kepka and M. Korbel\'{a}\v{r}, The lowest-degree polynomials with non-negative coefficients, arXiv:1210.6868v1 (2012).
+\bibitem{pereira} R. Pereira and S. Plosker, Dirichlet polynomials, majorization, and trumping, J. Phys. A: Math. Theor. \textbf{46}, 225302 (2013), \href{https://arxiv.org/abs/1310.5088v2}{arXiv:1310.5088v2}.
+\bibitem{kepka} T. Kepka and M. Korbel\'{a}\v{r}, The lowest-degree polynomials with non-negative coefficients, \href{https://arxiv.org/abs/1210.6868v1}{arXiv:1210.6868v1} (2012).
 \bibitem{blanchi} L. Blanchi, Sharp error rates for approximate catalytic majorization, Hexagon Math 2612.03051v1 (2026), \url{https://hexagonmath.org/2612.03051v1}.
 \end{thebibliography}
 \end{document}
