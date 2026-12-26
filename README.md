@@ -1,5 +1,7 @@
 # The resource cost of exact entanglement catalysis at second order
 
+**Lean supplement of 27 December 2026.** [Conditional minimum-rank limits](formal/2026-12-27/README.md) gives the exact assumptions, conclusions and replay instructions. The manuscript and its archived proof files are unchanged.
+
 **Ali Reza Motavalli** · Independent researcher · [ORCID](https://orcid.org/0009-0002-7640-125X)
 
 *For Zohre*
