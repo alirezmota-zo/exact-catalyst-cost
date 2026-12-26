@@ -53,3 +53,7 @@ The author contributed to problem selection, critical interrogation of intermedi
 In the original version, OpenAI ChatGPT assisted with mathematics, computation, formal verification and drafting, and Google Gemini assisted with critique and refinement. OpenAI Codex assisted with this revision and its supplementary checks.
 
 The original material is licensed under [CC BY 4.0](LICENSE). External dependencies retain their respective licenses.
+
+---
+
+[Voluntary gifts](https://alirezmota-zo.github.io/donate)
