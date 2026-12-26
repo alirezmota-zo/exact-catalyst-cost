@@ -14,23 +14,54 @@ For a finite positive nonuniform Schmidt law, a fixed 0 < c = 1 − η < 1 and a
 * `PowerGap` matches the logarithmic power-sum difference to the exact scalar comparator. It applies the test at the minimizer and the expansion at B/V.
 * The theorem `CatalystBridge.exact_return_necessary` in `ExactReturn.lean` combines these steps. The padded alphabet and catalyst dimensions may vary with n.
 
+## Finite local protocols and exact catalyst return
+
+Fix a strictly positive, nonuniform finite Schmidt law $p$, an error $0<\varepsilon<1$, and a sequence of nonnegative integer yields $m_n$. Write $c=1-\varepsilon^2$. The theorem `CatalystBridge.operational_necessary` supplies a constant $C\ge 0$ such that, for all sufficiently large $n$, every protocol represented by `OperationalReturn p ε (m n) n` satisfies
+
+$$
+\Gamma_n\ge 0,\qquad D_n\ge D_{\rm crit}-C/\sqrt n.
+$$
+
+The sequence is fixed before choosing $C$. No convergence assumption on the yields is needed. The bound is uniform over the permitted finite trees, padded dimensions, catalysts and output bases at each block length.
+
+### Model and proof
+
+1. **Local instruments.** `LocalMeasurements.lean` represents a finite adaptive tree in Schmidt coordinates on a common padded alphabet. At a node the acting party applies a complete family of complex Kraus matrices $K_b$. For incoming Schmidt probabilities $x$, each child supplies a nonnegative weight $p_b$, a normalized Schmidt vector $z_b$ of probabilities, and complex basis changes $L_b,R_b$ satisfying the branch amplitude identity
+
+   $$
+   K_b\operatorname{diag}(\sqrt{x})
+   =\sqrt{p_b}\,L_b\operatorname{diag}(\sqrt{z_b})R_b^{\mathsf T}.
+   $$
+
+   The acting party is written first at each node. A basis change has orthonormal columns and unit row norms. Parseval and completeness give $x_i=\sum_b p_b\sum_j |(R_b)_{ij}|^2z_{b,j}$ and $\sum_b p_b=1$. Every leaf has one prescribed spectrum $y$ up to permutation. Zero-weight branches may be assigned that spectrum. Composition and averaging along the tree give `LocalMeasurements.Protocol.mix`, which yields a doubly stochastic $D$ with $x=Dy$.
+
+2. **Output overlap.** `SchmidtOverlap.lean` takes an output amplitude matrix $U\operatorname{diag}(\sqrt{s})V^{\mathsf T}$ in target bases. Its overlap $a$ with a maximally entangled vector on $M=2^m$ distinct diagonal slots is the sum of those diagonal entries divided by $\sqrt M$. Applying the triangle inequality and averaging the squared column weights of $U,V$ on those slots gives weights between zero and one with sum $M$. The lemma `top_slots` bounds the resulting weighted sum by the sum of the $M$ largest Schmidt amplitudes. Thus `LocalMeasurements.aligned_slots` supplies distinct indices $e(j)$ with
+
+   $$
+   |a|^2\le \left(\frac{\sum_{j=1}^{M}\sqrt{s_{e(j)}}}{\sqrt M}\right)^2 .
+   $$
+
+3. **Finite witness.** In `OperationalReturn.lean` the incoming spectrum is $q\otimes r$, where $q$ is the padded iid law and $r$ is a finite probability vector. The prescribed leaf spectrum is $s\otimes r$ with the same catalyst. Intermediate nodes may act jointly on the system and catalyst within a laboratory. The pure-state error hypothesis is $\sqrt{1-|a|^2}\le\varepsilon$. The theorem `CatalystBridge.OperationalReturn.returns` derives the doubly stochastic witness and the aligned overlap required by `Returns`. The finite power test follows in `OperationalReturn.test`. Applying `exact_return_necessary` gives the two bounds above.
+
 ## Scope
 
-The majorization witness and aligned fidelity are explicit inputs. The proof does not derive them from a physical protocol. The minimum-rank conclusions still assume `KernelInputs`, including tilted tests, the spike approximation and the integer lifting budget for an abstract feasibility predicate. The bounded-deficit rank estimate requires strict lower limit above Dcrit. The kernel estimates, operational construction and limiting profile remain separate.
+The tree takes the branch Schmidt decompositions and exact endpoint spectra as data. The prescribed product is encoded at the level of Schmidt probabilities. The proof leaves the identification of an arbitrary physical protocol with such a tree, the realization of final local basis corrections, and the pure-state trace-distance formula from the trace norm outside the formalization. It covers finite trees of arbitrary finite depth. It proves necessity only. It does not establish the converse conversion theorem, derive a doubly stochastic witness from scalar threshold inequalities, or cover infinite-round, mixed-catalyst or correlated-return models.
+
+The minimum-rank conclusions still assume `KernelInputs`, including tilted tests, the spike approximation and the integer lifting budget for an abstract feasibility predicate. The bounded-deficit rank estimate requires strict lower limit above $D_{\rm crit}$. The kernel estimates, operational construction and limiting profile remain separate.
 
 ## Reproduction
 
-Use Lean 4.34.1 with Mathlib at `d13f23b723b8a846827a245b89c10fc7d3f11612`. Run the following commands from this directory with the pinned Mathlib build including `Mathlib.Analysis.Convex.SpecificFunctions.Pow` and `Mathlib.Analysis.Convex.Jensen` and its dependencies on `LEAN_PATH`. Each command must succeed. The added modules contain 66 axiom queries. The permitted dependencies are `propext`, `Classical.choice` and `Quot.sound`.
+Use Lean 4.34.1 with Mathlib at `d13f23b723b8a846827a245b89c10fc7d3f11612`. Run the following commands from this directory with the pinned Mathlib build including `Mathlib.Analysis.Convex.SpecificFunctions.Pow`, `Mathlib.Analysis.Convex.Jensen`, `Mathlib.Analysis.Complex.Basic` and `Mathlib.Data.Fin.Tuple.Sort` and its dependencies on `LEAN_PATH`. Each command must succeed. The added modules contain 87 axiom queries. The permitted dependencies are `propext`, `Classical.choice` and `Quot.sound`.
 
 ```sh
 set -eu
 export LEAN_PATH=".:$LEAN_PATH"
-for m in CatalystBridge FiniteSource Info PowerGap PowerTests ExactReturn
+for m in CatalystBridge FiniteSource Info PowerGap PowerTests ExactReturn LocalMeasurements SchmidtOverlap OperationalReturn
 do
   lean -j1 -DautoImplicit=false -DwarningAsError=true -o "$m.olean" "$m.lean"
   leanchecker -v "$m"
 done
-leanchecker --fresh -v ExactReturn
+leanchecker --fresh -v OperationalReturn
 ```
 
 The author contributed to problem selection, critical interrogation of intermediate arguments, and the direction of solution strategies.
