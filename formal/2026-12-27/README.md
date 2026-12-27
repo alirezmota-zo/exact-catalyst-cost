@@ -45,7 +45,7 @@ The sequence is fixed before choosing $C$. No convergence assumption on the yiel
 
 ## From the trace norm to the necessary bounds
 
-The error in [the catalyst model](../../CatalystCost.tex#L45-L52) is the half trace norm of the difference between the system output and the target. For unit vectors x and y put A = xx† − yy† and t² = 1 − |⟨x,y⟩|², with t ≥ 0. Then
+The error in [the catalyst model](https://github.com/alirezmota-zo/exact-catalyst-cost/blob/0dc3cc7b58e89ffc2bc2f30021fb300d75bccba2/CatalystCost.tex#L45-L52) is the half trace norm of the difference between the system output and the target. For unit vectors x and y put A = xx† − yy† and t² = 1 − |⟨x,y⟩|², with t ≥ 0. Then
 
 $$
 \tfrac12\operatorname{Tr}|A|=t .

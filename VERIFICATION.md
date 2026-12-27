@@ -1,8 +1,12 @@
 # Verification and reproducibility
 
-The manuscript gives written analytic proofs. Its supplement includes two groups of Lean checks with different verification dates. The ten checks of this revision are conditional statements over a linearly ordered commutative ring. They leave the probabilistic, analytic and physical inputs explicit.
+The 27 December manuscript credits the bounded-rank converse of [Vaseghi](https://doi.org/10.5281/zenodo.24074483). Its limiting comparison and the entropy and construction arguments are written proofs.
 
-## Checked for this revision
+The [separate 27 December supplement](https://github.com/alirezmota-zo/exact-catalyst-cost/tree/0dc3cc7b58e89ffc2bc2f30021fb300d75bccba2/formal/2026-12-27) proves finite-source necessary bounds for represented measurement trees with branch Schmidt data and product endpoint spectra supplied. Its asymptotic rank statements depend on `KernelInputs`. That supplement is outside the original five-module archive.
+
+The archive contains two groups of Lean checks. The ten checks added on 26 December are conditional statements over a linearly ordered commutative ring. They leave the probabilistic, analytic and physical inputs explicit.
+
+## Checked for the 26 December revision
 
 The module `CatalystScope` uses Lean 4.34.1 and its standard library. The strict compiler and Lean's kernel replay utility both passed. Each printed axiom inventory lists only `propext`, `Classical.choice` and `Quot.sound`. The replay checks the module against its imports. It uses the Lean kernel, without an independent implementation.
 
@@ -33,4 +37,4 @@ The archived compiler receipts list the same standard axioms. Original dependenc
 
 Verify the root SHA256SUMS with `shasum -a 256 -c SHA256SUMS`. Extract the archive into an empty directory, verify its own SHA256SUMS there, and follow its README. The revision checks use the standard Lean distribution and Python 3.11 or later. Only the four earlier modules require Mathlib.
 
-The full normal-limit arguments, smoothed-kernel comparison, analytic saddle estimates, clipped-sine construction, integer realization, all-order criterion, variational passage, profile rigidity and physical LOCC interpretation remain written mathematics. The supplement provides no end-to-end formal proof of those results.
+The full normal-limit arguments, smoothed-kernel comparison, analytic saddle estimates, clipped-sine construction, integer realization, all-order criterion, variational passage, profile rigidity and physical LOCC interpretation remain written mathematics. Neither set of checks establishes all those results in Lean.

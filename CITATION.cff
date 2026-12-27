@@ -5,7 +5,7 @@ authors:
   - family-names: Motavalli
     given-names: Ali Reza
     orcid: "https://orcid.org/0009-0002-7640-125X"
-version: "2026-12-26"
+version: "2026-12-27"
 url: "https://github.com/alirezmota-zo/exact-catalyst-cost"
 license: CC-BY-4.0
 keywords:
@@ -24,4 +24,4 @@ preferred-citation:
       given-names: Ali Reza
       orcid: "https://orcid.org/0009-0002-7640-125X"
   year: 2026
-  notes: "Unrefereed preprint, originally released 25 December 2026, revised 26 December 2026. AI assistance disclosed in the manuscript."
+  notes: "Unrefereed preprint, originally released 25 December 2026, revised 26 and 27 December 2026. AI assistance disclosed in the manuscript."
